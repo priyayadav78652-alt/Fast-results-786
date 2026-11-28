@@ -86,8 +86,16 @@
     .open-number { color: #161616; }
     .close-number { color: #092fc8; }
     .featured .close-number { color: #fff; }
-    .arrow { color: #148b3a; }
-    .featured .arrow { color: #fff; }
+    .arrow {
+      color: #43e36f;
+      animation: arrowBulb 1s ease-in-out infinite alternate;
+      text-shadow: 0 0 4px #43e36f, 0 0 9px #43e36f, 0 0 15px #1bbd4b;
+    }
+    .featured .arrow { color: #43e36f; }
+    @keyframes arrowBulb {
+      0% { opacity: .45; filter: brightness(.75); text-shadow: 0 0 2px #43e36f; }
+      100% { opacity: 1; filter: brightness(1.8); text-shadow: 0 0 5px #43e36f, 0 0 12px #43e36f, 0 0 20px #1bbd4b; }
+    }
     .result-date {
       font: 700 13px Arial, sans-serif;
       margin-top: 7px;
