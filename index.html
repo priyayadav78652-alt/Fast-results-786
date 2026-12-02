@@ -389,7 +389,7 @@
       { name: "Disawer", time: "05:10 AM", open: "72", close: "--" },
       { name: "gali", time: "12:00 AM", open: "06", close: "--" },
       { name: "Ghaziabad", time: "11:00 PM", open: "66", close: "--" },
-      { name: "Faridabad", time: "06:20 PM", open: "18", close: "--" },
+      { name: "Faridabad", time: "06:20 PM", open: "18", close: "59" },
       { name: "Ayodhya DK", time: "07:20 PM", open: "00", close: "55" },
       { name: "Taj", time: "03:15 PM", open: "--", close: "--" }
     ];
@@ -397,7 +397,7 @@
     // Date, Sitapur, Disawer, Faridabad, Ghaziabad, Gali, Ayodhya DK
     const chartData = [
       ["01-12", "22", "72", 18, "66", "06", "55"],
-      ["02-12", "", "", "", "", "", ""],
+      ["02-12", "", "", "59", "", "", ""],
       ["03-12", "", "", "", "", "", ""],
       ["04-12", "", "", "", "", "", ""],
       ["05-12", "", "", "", "", "", ""],
@@ -490,7 +490,7 @@
         // Browsers require a user gesture before speech playback.
         if ("speechSynthesis" in window) {
           window.speechSynthesis.cancel();
-          const message = "सट्टा किंग दुनिया का बादशाह वेबसाइट में आपका स्वागत है। हमारी इस ऑफिशियल वेबसाइट में फरीदाबाद के सीईओ नरेंद्र गुप्ता 6:15 पर फरीदाबाद खोलेंगे";
+          const message = "सट्टा किंग दुनिया का बादशाह वेबसाइट में आपका स्वागत है। हमारी इस ऑफिशियल वेबसाइट में sitapur के सीईओ Kuldeep महरवाल 7:00 पर सीतापुर खोलेंगे";
           const voice = new SpeechSynthesisUtterance(message);
           voice.lang = "hi-IN";
           voice.rate = 0.90;
