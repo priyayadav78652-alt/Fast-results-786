@@ -385,7 +385,7 @@
       Leave a value as "" when no result is available.
     */
     const todayData = [
-      { name: "Sitapur", time: "07:00 PM", open: "22", close: "--", featured: true },
+      { name: "Sitapur", time: "07:00 PM", open: "22", close: "05", featured: true },
       { name: "Disawer", time: "05:10 AM", open: "72", close: "--" },
       { name: "gali", time: "12:00 AM", open: "06", close: "--" },
       { name: "Ghaziabad", time: "11:00 PM", open: "66", close: "--" },
@@ -397,7 +397,7 @@
     // Date, Sitapur, Disawer, Faridabad, Ghaziabad, Gali, Ayodhya DK
     const chartData = [
       ["01-12", "22", "72", 18, "66", "06", "55"],
-      ["02-12", "", "", "59", "", "", ""],
+      ["02-12", "05", "", "59", "", "", ""],
       ["03-12", "", "", "", "", "", ""],
       ["04-12", "", "", "", "", "", ""],
       ["05-12", "", "", "", "", "", ""],
@@ -490,7 +490,7 @@
         // Browsers require a user gesture before speech playback.
         if ("speechSynthesis" in window) {
           window.speechSynthesis.cancel();
-          const message = "सट्टा किंग दुनिया का बादशाह वेबसाइट में आपका स्वागत है। हमारी इस ऑफिशियल वेबसाइट में sitapur के सीईओ Kuldeep महरवाल 7:00 पर सीतापुर खोलेंगे";
+          const message = "सट्टा किंग दुनिया का बादशाह वेबसाइट में आपका स्वागत है। हमारी इस ऑफिशियल वेबसाइट में ayodhya dk के सीईओ Gurmeet sadhu baba 7:30 पर ayodhya dk खोलेंगे";
           const voice = new SpeechSynthesisUtterance(message);
           voice.lang = "hi-IN";
           voice.rate = 0.90;
