@@ -385,19 +385,19 @@
       Leave a value as "" when no result is available.
     */
     const todayData = [
-      { name: "Sitapur", time: "07:00 PM", open: "22", close: "05", featured: true },
-      { name: "Disawer", time: "05:10 AM", open: "72", close: "--" },
-      { name: "gali", time: "12:00 AM", open: "06", close: "--" },
-      { name: "Ghaziabad", time: "11:00 PM", open: "66", close: "--" },
-      { name: "Faridabad", time: "06:20 PM", open: "18", close: "59" },
-      { name: "Ayodhya DK", time: "07:20 PM", open: "55", close: "93" },
-      { name: "Taj", time: "03:15 PM", open: "--", close: "--" }
+      { name: "Sitapur", time: "07:00 PM", open: "05", close: "--", featured: true },
+      { name: "Disawer", time: "05:10 AM", open: "33", close: "--" },
+      { name: "gali", time: "12:00 AM", open: "98", close: "--" },
+      { name: "Ghaziabad", time: "11:00 PM", open: "79", close: "--" },
+      { name: "Faridabad", time: "06:20 PM", open: "59", close: "--" },
+      { name: "Ayodhya DK", time: "07:20 PM", open: "93", close: "--" },
+      { name: "Taj", time: "03:15 PM", open: "45", close: "--" }
     ];
 
     // Date, Sitapur, Disawer, Faridabad, Ghaziabad, Gali, Ayodhya DK
     const chartData = [
       ["01-12", "22", "72", 18, "66", "06", "55"],
-      ["02-12", "05", "", "59", "", "", "93"],
+      ["02-12", "05", "33", "59", "79", "98", "93"],
       ["03-12", "", "", "", "", "", ""],
       ["04-12", "", "", "", "", "", ""],
       ["05-12", "", "", "", "", "", ""],
@@ -490,7 +490,7 @@
         // Browsers require a user gesture before speech playback.
         if ("speechSynthesis" in window) {
           window.speechSynthesis.cancel();
-          const message = "सट्टा किंग दुनिया का बादशाह वेबसाइट में आपका स्वागत है। हमारी इस ऑफिशियल वेबसाइट में Ghaziabad के सीईओ Rahul Saini 10:00 bje पर Ghaziabad खोलेंगे";
+          const message = "सट्टा किंग दुनिया का बादशाह वेबसाइट में आपका स्वागत है। ";
           const voice = new SpeechSynthesisUtterance(message);
           voice.lang = "hi-IN";
           voice.rate = 0.90;
