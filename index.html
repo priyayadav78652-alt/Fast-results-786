@@ -22,23 +22,21 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 <body>
 <main class="wrap">
   <div class="brand"><div class="logo">O</div><div><h1>Order Portal</h1><div class="hint">Simple • Secure • Manual payment review</div></div></div>
-  <p class="sub">अपना ऑर्डर चुनें, UPI से भुगतान करें और UTR / Transaction ID भेजें। भुगतान की पुष्टि के बाद ही ऑर्डर स्वीकार होगा।</p>
+  <p class="sub">1 से 100 तक नंबर चुनें, रुपये डालें, UPI से भुगतान करें और UTR भरकर ऑर्डर कन्फर्म करें।</p>
 
   <section class="card">
     <h2>1. ऑर्डर की जानकारी</h2>
     <div class="field"><label for="customer">आपका नाम</label><input id="customer" placeholder="पूरा नाम"></div>
     <div class="grid">
-      <div class="field"><label for="phone">मोबाइल नंबर</label><input id="phone" inputmode="tel" placeholder="10 अंकों का नंबर"></div>
-      <div class="field"><label for="item">प्रोडक्ट / सर्विस</label>
-        <select id="item">
-          <option value="Standard Order" data-price="99">Standard Order — ₹99</option>
-          <option value="Premium Order" data-price="199">Premium Order — ₹199</option>
-          <option value="Custom Order" data-price="299">Custom Order — ₹299</option>
-        </select>
+      <div class="field"><label for="number">नंबर चुनें (1 से 100)</label>
+        <select id="number"></select>
+      </div>
+      <div class="field"><label for="price">रुपये (₹)</label>
+        <input id="price" type="number" min="1" step="1" inputmode="numeric" placeholder="जितने रुपये">
       </div>
     </div>
     <div class="field"><label for="notes">ऑर्डर नोट (वैकल्पिक)</label><textarea id="notes" rows="2" placeholder="अपनी जरूरत लिखें"></textarea></div>
-    <div class="row"><span>कुल राशि</span><span class="amount" id="total">₹99</span></div>
+    <div class="row"><span>कुल राशि</span><span class="amount" id="total">₹0</span></div>
   </section>
 
   <section class="card">
@@ -55,54 +53,51 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
     <h2>3. भुगतान विवरण भेजें</h2>
     <div class="field"><label for="utr">UTR / Transaction ID</label><input id="utr" placeholder="भुगतान के बाद मिला UTR नंबर"></div>
     <div class="field"><label for="proof">भुगतान का स्क्रीनशॉट (वैकल्पिक)</label><input id="proof" type="file" accept="image/*"></div>
-    <button class="primary" id="submitBtn" type="button">ऑर्डर विवरण WhatsApp पर भेजें</button>
-    <div class="status" id="status"></div>
-    <p class="notice">यह static HTML पेज है। यह अपने-आप भुगतान verify या balance credit नहीं करता। एडमिन UTR को अपने UPI ऐप / बैंक रिकॉर्ड में जाँचकर ही ऑर्डर approve करे।</p>
+    <button class="primary" id="submitBtn" type="button">ऑर्डर कन्फर्म करें</button>
+    <div class="status" id="status" aria-live="polite"></div>
+    <p class="notice">ऑर्डर रिक्वेस्ट इस पेज पर कन्फर्मेशन दिखाएगी। पेमेंट और ऑर्डर की असली जाँच/रिकॉर्ड के लिए सर्वर या एडमिन सिस्टम जोड़ना जरूरी है।</p>
   </section>
-  <footer>Order Portal • Demo template. अपने वास्तविक प्रोडक्ट, कीमत, UPI ID और WhatsApp नंबर सेट करें।</footer>
+  <footer>Order Portal • Order confirmation</footer>
 </main>
 <script>
-/* SETUP: नीचे अपनी UPI ID और WhatsApp नंबर (country code सहित, बिना +) भरें। */
+/* SETUP: अपनी UPI ID यहाँ भरें। */
 const UPI_ID = "YOUR-UPI-ID@BANK";
 const PAYEE_NAME = "Your Store";
-const WHATSAPP_NUMBER = "91XXXXXXXXXX";
 
-const item = document.getElementById('item');
+const numberSelect = document.getElementById('number');
+const priceInput = document.getElementById('price');
 const total = document.getElementById('total');
 const upiText = document.getElementById('upiText');
 const payBtn = document.getElementById('payBtn');
-function amount(){return Number(item.selectedOptions[0].dataset.price || 0)}
+for(let n=1;n<=100;n++){
+  const option=document.createElement('option');
+  option.value=String(n);
+  option.textContent=String(n);
+  numberSelect.appendChild(option);
+}
+function amount(){return Math.max(0, Number(priceInput.value)||0)}
 function refresh(){
-  total.textContent = "₹" + amount();
+  total.textContent = "₹" + amount().toLocaleString('en-IN');
   upiText.textContent = UPI_ID;
   const params = new URLSearchParams({pa:UPI_ID,pn:PAYEE_NAME,am:amount().toFixed(2),cu:"INR",tn:"Website order"});
   payBtn.href = "upi://pay?" + params.toString();
 }
-item.addEventListener('change',refresh); refresh();
+numberSelect.addEventListener('change',refresh);
+priceInput.addEventListener('input',refresh);
+refresh();
+
 document.getElementById('copyBtn').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(UPI_ID);document.getElementById('copyBtn').textContent='Copied';}
   catch(e){alert('UPI ID: '+UPI_ID);}
 });
 document.getElementById('submitBtn').addEventListener('click',()=>{
   const name=document.getElementById('customer').value.trim();
-  const phone=document.getElementById('phone').value.trim();
   const utr=document.getElementById('utr').value.trim();
-  if(!name||!phone||!utr){alert('कृपया नाम, मोबाइल नंबर और UTR भरें।');return;}
-  if(UPI_ID.includes('YOUR-UPI')||WHATSAPP_NUMBER.includes('X')){alert('पहले HTML में UPI_ID और WHATSAPP_NUMBER सेट करें।');return;}
-  const msg=[
-    'NEW ORDER REQUEST',
-    'Name: '+name,
-    'Phone: '+phone,
-    'Item: '+item.value,
-    'Amount: ₹'+amount(),
-    'UTR / Transaction ID: '+utr,
-    'Notes: '+document.getElementById('notes').value.trim(),
-    'Status: Pending manual verification'
-  ].join('\n');
-  const url='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg);
-  document.getElementById('status').style.display='block';
-  document.getElementById('status').textContent='WhatsApp खुल रहा है। संदेश भेजने से पहले विवरण जाँच लें।';
-  window.open(url,'_blank');
+  const price=amount();
+  if(!name||!utr||price<=0){alert('कृपया नाम, रुपये और UTR भरें।');return;}
+  const status=document.getElementById('status');
+  status.style.display='block';
+  status.innerHTML='<strong>Order Confirmation</strong><br>Wait Result<br><br>आपका ऑर्डर रिक्वेस्ट दर्ज हो गया है।<br>चुना गया नंबर: '+numberSelect.value+'<br>राशि: ₹'+price.toLocaleString('en-IN')+'<br>UTR: '+utr+'<br><small>पेमेंट की पुष्टि अभी बाकी है।</small>';
 });
 </script>
 </body></html>
