@@ -1,897 +1,108 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#9f0909">
-  <title>Satta 786 Result Chart</title>
-  <style>
-    
-    :root {
-      --blue: #050505;
-      --yellow: #fff000;
-      --orange: #ff8a00;
-      --green: #00e64d;
-      --purple: #8b168d;
-      --ink: #090909;
-      --white: #fff;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--black);
-      color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
-    }
-
-    .site-header {
-      background: var(--yellow);
-      color: #050505;
-      text-align: center;
-      padding: 5px 10px 7px;
-      border: 0;
-      border-bottom: 3px solid #111;
-      box-shadow: none;
-    }
-
-    .site-header h1 {
-      margin: 0;
-      font-size: clamp(29px, 7vw, 44px);
-      line-height: 1.12;
-      letter-spacing: .2px;
-      text-transform: uppercase;
-      font-weight: 700;
-      color: #050505;
-      text-shadow: none;
-    }
-
-    .site-header p {
-      margin: 3px 0 0;
-      color: #111;
-      font: 700 10px Arial, sans-serif;
-      letter-spacing: 1px;
-    }
-
-    main {
-      width: min(100%, 1000px);
-      margin: 10px auto 24px;
-      padding: 0 5px;
-    }
-
-    .section-title {
-      text-align: center;
-      margin: 17px 0 9px;
-      color: var(--purple);
-      font-size: clamp(22px, 5vw, 31px);
-      font-weight: 800;
-      text-transform: none;
-      letter-spacing: 0;
-      text-shadow: none;
-    }
-
-    .today-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 4px;
-      padding: 0;
-      background: var(--black);
-      border: 0;
-      border-radius: 0;
-      box-shadow: none;
-    }
-
-    .result-card {
-      min-height: 185px;
-      background: #fff;
-      color: #080808;
-      text-align: center;
-      padding: 15px 5px 12px;
-      border: 2px solid var(--green);
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: none;
-      overflow: hidden;
-    }
-
-    .result-card::after { display: none; }
-
-    .result-card.featured {
-      grid-column: 1 / -1;
-      min-height: 180px;
-      background: #fff;
-      color: #080808;
-      border: 3px solid var(--green);
-      border-radius: 13px;
-    }
-
-    .market-name {
-      color: #e00091;
-      font-size: clamp(22px, 5vw, 34px);
-      font-weight: 800;
-      text-transform: uppercase;
-      line-height: 1.1;
-    }
-
-    .featured .market-name {
-      color: #e00091;
-      font-size: clamp(28px, 6vw, 41px);
-    }
-
-    .market-time {
-      color: #111;
-      font-size: clamp(17px, 3.7vw, 24px);
-      font-weight: 700;
-      margin-top: 8px;
-    }
-
-    .yesterday-today {
-      color: #111;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(17px, 3.8vw, 24px);
-      font-weight: 700;
-      margin: 10px 0;
-    }
-
-    .yesterday-today .dot { color: #e00024; }
-
-    .numbers {
-      color: #087b17;
-      font-size: clamp(28px, 6vw, 40px);
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .featured .numbers { font-size: clamp(31px, 6.2vw, 44px); }
-    .open-number { color: #111; }
-    .close-number { color: #092fc8; }
-    .featured .close-number { color: #087b17; }
-
-    .arrow {
-      color: #00a83a;
-      animation: arrowBulb 1s ease-in-out infinite alternate;
-      text-shadow: 0 0 4px #43e36f, 0 0 10px #1bbd4b;
-    }
-
-    .featured .arrow { color: #00a83a; }
-
-    @keyframes arrowBulb {
-      0% { opacity: .45; filter: brightness(.75); text-shadow: 0 0 2px #43e36f; }
-      100% { opacity: 1; filter: brightness(1.8); text-shadow: 0 0 5px #43e36f, 0 0 12px #1bbd4b; }
-    }
-
-    .result-date {
-      font: 700 13px Arial, sans-serif;
-      margin-top: 7px;
-      color: #fff000;
-    }
-
-    .chart-wrap {
-      overflow-x: auto;
-      background: #fff;
-      border: 3px solid var(--green);
-      border-radius: 12px;
-      box-shadow: none;
-    }
-
-    table {
-      width: 100%;
-      min-width: 620px;
-      border-collapse: collapse;
-      text-align: center;
-      font-weight: bold;
-      color: #080808;
-    }
-
-    th {
-      background: var(--orange);
-      color: #fff;
-      padding: 12px 5px;
-      font-size: 14px;
-      text-transform: uppercase;
-      border: 1px solid #111;
-      white-space: nowrap;
-      text-shadow: 1px 1px 2px #333;
-    }
-
-    td {
-      border: 1px solid #222;
-      height: 43px;
-      padding: 6px 4px;
-      font-size: 19px;
-      background: #fff;
-    }
-
-    td:first-child {
-      color: #8b168d;
-      background: #fff4a8;
-      font-size: 15px;
-      white-space: nowrap;
-    }
-
-    .blank { color: #aaa; font-weight: normal; }
-
-    .note {
-      text-align: center;
-      color: #ddd;
-      font: 12px/1.5 Arial, sans-serif;
-      margin: 14px 5px 0;
-    }
-
-    footer {
-      text-align: center;
-      background: #111;
-      color: #fff000;
-      border-top: 2px solid var(--orange);
-      padding: 16px 10px;
-      font: 12px Arial, sans-serif;
-    }
-
-    @media (max-width: 480px) {
-      main { padding: 0 3px; margin-top: 8px; }
-      .result-card { min-height: 170px; padding: 13px 4px; }
-      .today-grid { gap: 3px; }
-      .section-title { font-size: 22px; }
-      td { height: 40px; }
-    }
-
-
-    /* Luxury welcome gate and soft falling flower petals */
-    .welcome-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 20000;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background:
-        radial-gradient(ellipse at 50% 28%, rgba(255, 210, 126, .18), transparent 42%),
-        linear-gradient(145deg, rgba(5, 5, 8, .98), rgba(25, 12, 24, .98) 55%, rgba(5, 5, 8, .99));
-      transition: opacity .75s ease, visibility .75s ease;
-    }
-    .welcome-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .welcome-panel {
-      width: min(100%, 430px);
-      text-align: center;
-      padding: 34px 22px 30px;
-      border: 1px solid rgba(255, 211, 135, .7);
-      border-radius: 25px;
-      background: linear-gradient(145deg, rgba(31, 22, 28, .96), rgba(8, 9, 14, .98));
-      box-shadow: 0 0 0 5px rgba(255, 211, 135, .055), 0 22px 70px rgba(0,0,0,.65), inset 0 1px rgba(255,255,255,.12);
-    }
-    .welcome-kicker {
-      color: #f3d7a0;
-      font: 700 11px/1.5 Arial, sans-serif;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-    .welcome-panel h2 {
-      color: #ffe4ae;
-      font-size: clamp(27px, 7vw, 39px);
-      line-height: 1.16;
-      margin: 13px 0 10px;
-      text-shadow: 0 2px 22px rgba(255, 196, 101, .22);
-    }
-    .welcome-panel p {
-      color: #e5d9c9;
-      font: 14px/1.65 Arial, sans-serif;
-      margin: 0 auto 24px;
-      max-width: 330px;
-    }
-    .start-website {
-      border: 1px solid #fff0c8;
-      border-radius: 999px;
-      padding: 14px 30px;
-      color: #211507;
-      background: linear-gradient(135deg, #fff0bd, #d99c42 55%, #ffe4a4);
-      box-shadow: 0 8px 28px rgba(218, 158, 70, .28), inset 0 1px rgba(255,255,255,.8);
-      font: 800 14px Arial, sans-serif;
-      letter-spacing: 1.2px;
-      cursor: pointer;
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .start-website:active { transform: scale(.97); }
-    .petal-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 15000;
-      overflow: hidden;
-      pointer-events: none;
-    }
-    .falling-petal {
-      position: absolute;
-      top: -12vh;
-      left: var(--left);
-      width: var(--size);
-      height: calc(var(--size) * 1.35);
-      opacity: 0;
-      border-radius: 75% 10% 70% 15%;
-      background: linear-gradient(145deg, #fff4f7 0%, #f6b7c9 48%, #d86f94 100%);
-      box-shadow: 0 1px 7px rgba(255, 185, 210, .25);
-      transform: rotate(var(--turn));
-      animation: petalDrift var(--duration) linear var(--delay) infinite;
-      will-change: transform, top;
-    }
-    .falling-petal.gold {
-      background: linear-gradient(145deg, #fff3c9, #e7bd73 55%, #b97937);
-      box-shadow: 0 1px 7px rgba(235, 191, 116, .25);
-    }
-    @keyframes petalDrift {
-      0% { top: -12vh; opacity: 0; transform: translate3d(0,0,0) rotate(var(--turn)); }
-      8% { opacity: .9; }
-      50% { transform: translate3d(var(--sway), 50vh, 0) rotate(calc(var(--turn) + 240deg)); }
-      92% { opacity: .75; }
-      100% { top: 110vh; opacity: 0; transform: translate3d(calc(var(--sway) * -1), 110vh, 0) rotate(calc(var(--turn) + 520deg)); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .falling-petal { animation-duration: 24s; }
-      .welcome-screen { transition: none; }
-    }
-
-
-    /* FUTURE INTERFACE — visual layer only; original result data stays untouched */
-    :root { color-scheme: dark; --bg:#080d18; --panel:#111a2b; --line:rgba(151,178,220,.16); --muted:#93a3bd; --accent:#63f5d2; --accent2:#8c9cff; }
-    html { scroll-behavior:smooth; }
-    body {
-      min-height:100vh; color:#edf4ff; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      background:
-        radial-gradient(ellipse at 12% 0%, rgba(54,91,174,.23), transparent 34%),
-        radial-gradient(ellipse at 88% 22%, rgba(0,220,190,.10), transparent 28%),
-        linear-gradient(180deg,#080d18 0%,#0b1221 55%,#080d18 100%);
-      background-attachment:fixed;
-    }
-    body::before { content:""; position:fixed; inset:0; pointer-events:none; z-index:-1; opacity:.18;
-      background-image:linear-gradient(rgba(130,165,220,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(130,165,220,.08) 1px,transparent 1px);
-      background-size:42px 42px; mask-image:linear-gradient(to bottom,black,transparent 80%); }
-    .site-header { position:relative; overflow:hidden; padding:35px 18px 30px; text-align:center; border:0; border-bottom:1px solid rgba(99,245,210,.25);
-      background:linear-gradient(115deg,rgba(15,26,47,.98),rgba(19,34,57,.91) 55%,rgba(13,24,43,.98));
-      box-shadow:0 18px 55px rgba(0,0,0,.28); }
-    .site-header::before { content:"786"; position:absolute; right:-12px; top:-54px; font:900 clamp(130px,28vw,260px)/1 ui-monospace,monospace; letter-spacing:-18px; color:rgba(255,255,255,.025); pointer-events:none; }
-    .site-header::after { content:""; position:absolute; width:220px; height:2px; bottom:0; left:50%; transform:translateX(-50%); background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent); box-shadow:0 0 18px rgba(99,245,210,.7); }
-    .site-header h1 { position:relative; color:#f4f8ff; font-size:clamp(29px,6vw,54px); font-weight:900; letter-spacing:-1.8px; line-height:1.05; text-shadow:0 4px 30px rgba(91,151,255,.2); }
-    .site-header p { position:relative; margin-top:12px; color:#9db3d1; font:700 10px/1.5 Inter,Arial,sans-serif; letter-spacing:3px; }
-    .live-strip { display:flex; align-items:center; justify-content:center; gap:clamp(12px,3vw,30px); flex-wrap:wrap; padding:11px 14px; background:rgba(10,17,30,.82); border-bottom:1px solid var(--line); color:#a9bad3; font:700 10px Inter,Arial,sans-serif; letter-spacing:1.3px; }
-    .live-status { display:flex; align-items:center; gap:8px; color:#75f5cb; }
-    .status-dot { width:7px; height:7px; border-radius:50%; background:#5cf2c1; box-shadow:0 0 12px #5cf2c1; animation:pulseDot 1.6s infinite; }
-    @keyframes pulseDot { 50%{opacity:.35;box-shadow:0 0 2px #5cf2c1} }
-    .live-clock { color:#f3f7ff; font:800 14px ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:1px; font-variant-numeric:tabular-nums; }
-    .theme-switch { border:1px solid rgba(143,169,211,.25); border-radius:999px; background:rgba(255,255,255,.04); color:#c7d5eb; padding:7px 12px; font:700 9px Inter,Arial,sans-serif; letter-spacing:1px; cursor:pointer; }
-    main { width:min(100% - 28px,1120px); margin:24px auto 38px; padding:0; }
-    .insight-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:0 0 28px; }
-    .insight-card { position:relative; overflow:hidden; padding:16px 18px; border:1px solid var(--line); border-radius:17px; background:linear-gradient(145deg,rgba(22,34,55,.92),rgba(13,22,38,.9)); box-shadow:0 12px 30px rgba(0,0,0,.16); }
-    .insight-card::after { content:""; position:absolute; width:80px; height:80px; right:-35px; top:-35px; border:1px solid rgba(99,245,210,.16); border-radius:50%; box-shadow:0 0 0 12px rgba(99,245,210,.025),0 0 0 25px rgba(99,245,210,.02); }
-    .insight-label,.eyebrow { display:block; color:#8ea4c4; font:800 9px Inter,Arial,sans-serif; letter-spacing:2px; }
-    .insight-card strong { display:block; margin:8px 0 3px; color:#f4f8ff; font:900 29px/1 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
-    .insight-card small { color:#8294b0; font:11px Inter,Arial,sans-serif; }
-    .update-value { font-size:20px!important; letter-spacing:0!important; padding-top:5px; }
-    .section-title { margin:0 0 15px; color:#f0f5ff; text-align:left; font-size:clamp(21px,4vw,28px); font-weight:850; letter-spacing:-.7px; text-shadow:none; }
-    .today-grid { gap:13px; padding:0; background:transparent; }
-    .result-card,.result-card.featured { position:relative; min-height:190px; padding:19px 13px 16px; border:1px solid rgba(135,164,210,.2); border-radius:18px; color:#eaf2ff;
-      background:linear-gradient(145deg,rgba(22,35,58,.98),rgba(13,22,39,.98)); box-shadow:0 13px 30px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.045); transition:transform .25s,border-color .25s,box-shadow .25s; }
-    .result-card::before { content:""; position:absolute; inset:0 0 auto; height:2px; background:linear-gradient(90deg,transparent,#5df0d0,#8d9cff,transparent); opacity:.8; }
-    .result-card:hover { transform:translateY(-5px); border-color:rgba(99,245,210,.48); box-shadow:0 18px 38px rgba(0,0,0,.28),0 0 25px rgba(70,220,195,.07); }
-    .result-card.featured { grid-column:span 2; min-height:205px; background:radial-gradient(ellipse at 50% 0%,rgba(99,245,210,.13),transparent 65%),linear-gradient(145deg,#172b43,#101b30); border-color:rgba(99,245,210,.38); }
-    .market-name,.featured .market-name { color:#e7f2ff; font-size:clamp(19px,4vw,25px); font-weight:900; letter-spacing:1px; }
-    .market-time { color:#91a7c7; font:600 12px Inter,Arial,sans-serif; margin-top:7px; }
-    .yesterday-today { color:#a8bad5; font:700 12px Inter,Arial,sans-serif; margin:13px 0 8px; }
-    .yesterday-today .dot { color:var(--accent); font-size:8px; vertical-align:2px; }
-    .numbers,.featured .numbers { color:#fff; font:900 clamp(27px,5.4vw,39px)/1.15 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:-1.5px; font-variant-numeric:tabular-nums; text-shadow:0 0 18px rgba(99,245,210,.13); }
-    .open-number { color:#f5f8ff; } .close-number,.featured .close-number { color:#68f0d0; }
-    .arrow,.featured .arrow { color:#8c9cff; text-shadow:0 0 12px rgba(140,156,255,.55); animation:none; }
-    .chart-heading { display:flex; align-items:end; justify-content:space-between; gap:12px; margin:34px 0 13px; }
-    .chart-heading .section-title { margin:5px 0 0; }
-    .archive-chip { border:1px solid rgba(99,245,210,.25); border-radius:999px; padding:7px 10px; color:#7df1d3; font:800 9px Inter,Arial,sans-serif; letter-spacing:1px; white-space:nowrap; }
-    .chart-tools { display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin:0 0 12px; padding:12px; border:1px solid var(--line); border-radius:15px; background:rgba(17,27,45,.78); }
-    .search-box { display:flex; align-items:center; gap:8px; flex:1 1 210px; min-width:0; padding:0 11px; border:1px solid rgba(139,163,204,.2); border-radius:10px; background:rgba(4,10,20,.55); color:#9eb2d1; }
-    .search-box span { font-size:22px; }
-    .search-box input { width:100%; min-width:0; border:0; outline:0; padding:11px 0; background:transparent; color:#eef5ff; font:13px Inter,Arial,sans-serif; }
-    .search-box input::placeholder { color:#71839f; }
-    .chart-tools select,.clear-filter { min-height:40px; border:1px solid rgba(139,163,204,.22); border-radius:10px; padding:0 12px; background:#111d31; color:#dce8fb; font:700 11px Inter,Arial,sans-serif; }
-    .clear-filter { cursor:pointer; color:#75e8d0; }
-    .chart-wrap { overflow:auto; border:1px solid rgba(127,158,207,.23); border-radius:16px; background:#0e1728; box-shadow:0 18px 42px rgba(0,0,0,.22); }
-    table { min-width:700px; color:#e7efff; font-family:Inter,Arial,sans-serif; }
-    th { position:sticky; top:0; z-index:1; padding:15px 9px; background:linear-gradient(180deg,#20334f,#17263e); color:#9df6df; border:1px solid rgba(130,160,204,.13); font:800 10px Inter,Arial,sans-serif; letter-spacing:1px; text-shadow:none; }
-    td { height:47px; padding:8px 7px; border:1px solid rgba(130,160,204,.10); background:rgba(18,30,49,.85); color:#e9f2ff; font:800 16px ui-monospace,SFMono-Regular,Consolas,monospace; font-variant-numeric:tabular-nums; }
-    tbody tr:nth-child(even) td { background:rgba(26,41,64,.72); }
-    tbody tr:hover td { background:rgba(65,102,135,.25); }
-    td:first-child { background:rgba(39,57,84,.9); color:#8cebd6; font:800 12px Inter,Arial,sans-serif; }
-    .blank { color:#53627a; }
-    .note { color:#788ba8; font:11px/1.6 Inter,Arial,sans-serif; margin-top:15px; }
-    footer { border-top:1px solid rgba(99,245,210,.22); background:#080e19; color:#91a6c5; padding:21px 12px; font:11px Inter,Arial,sans-serif; letter-spacing:1px; }
-    .scroll-top { position:fixed; right:17px; bottom:18px; z-index:1000; width:45px; height:45px; border:1px solid rgba(99,245,210,.45); border-radius:14px; background:rgba(17,31,50,.92); color:#7cf1d4; font-size:20px; box-shadow:0 8px 25px rgba(0,0,0,.3); cursor:pointer; opacity:0; transform:translateY(10px); pointer-events:none; transition:.2s; }
-    .scroll-top.visible { opacity:1; transform:translateY(0); pointer-events:auto; }
-    .welcome-screen { background:radial-gradient(ellipse at 50% 18%,rgba(99,245,210,.14),transparent 40%),linear-gradient(145deg,#070c16,#101d32 58%,#080d18); }
-    .welcome-panel { border:1px solid rgba(99,245,210,.42); border-radius:26px; background:linear-gradient(145deg,rgba(23,39,62,.97),rgba(9,16,29,.99)); box-shadow:0 0 0 7px rgba(99,245,210,.035),0 25px 90px rgba(0,0,0,.65),inset 0 1px rgba(255,255,255,.1); }
-    .welcome-kicker { color:#75e8d0; letter-spacing:4px; }
-    .welcome-panel h2 { color:#f2f7ff; font-family:Inter,Arial,sans-serif; font-weight:950; letter-spacing:-1px; text-shadow:0 0 30px rgba(99,245,210,.18); }
-    .welcome-panel p { color:#aabbd4; }
-    .start-website { border:1px solid rgba(255,255,255,.3); color:#061a1a; background:linear-gradient(110deg,#8df7dc,#61cfe5 52%,#9aaaff); box-shadow:0 8px 32px rgba(83,221,209,.24),inset 0 1px rgba(255,255,255,.85); font-weight:900; }
-    .start-website:hover { transform:translateY(-2px); box-shadow:0 12px 38px rgba(83,221,209,.34); }
-    .falling-petal { width:5px!important; height:5px!important; border-radius:50%; background:#80f4dd!important; box-shadow:0 0 12px rgba(99,245,210,.8)!important; }
-    .falling-petal.gold { background:#9aaaff!important; }
-    @media (max-width:650px) {
-      .site-header { padding:29px 12px 25px; }
-      .site-header h1 { letter-spacing:-1.2px; }
-      .site-header p { letter-spacing:1.6px; font-size:9px; }
-      main { width:calc(100% - 20px); margin-top:17px; }
-      .insight-grid { gap:7px; margin-bottom:23px; }
-      .insight-card { padding:12px 10px; border-radius:13px; }
-      .insight-label { font-size:8px; letter-spacing:1px; }
-      .insight-card strong { font-size:23px; }
-      .insight-card small { font-size:9px; }
-      .update-value { font-size:14px!important; }
-      .today-grid { gap:9px; }
-      .result-card,.result-card.featured { min-height:168px; padding:15px 6px 13px; border-radius:14px; }
-      .result-card.featured { grid-column:1/-1; min-height:178px; }
-      .market-name,.featured .market-name { font-size:clamp(17px,4.8vw,22px); }
-      .numbers,.featured .numbers { font-size:clamp(23px,6vw,31px); letter-spacing:-1.6px; }
-      .chart-heading { align-items:start; }
-      .archive-chip { font-size:8px; padding:6px 8px; }
-      .chart-tools { padding:9px; }
-      .chart-tools select,.clear-filter { flex:1 1 130px; }
-      .live-strip { gap:10px 17px; font-size:9px; }
-    }
-    @media (max-width:380px) { .insight-card { padding:10px 7px; } .insight-card strong { font-size:20px; } .live-date { display:none; } }
-    body.light-mode { color:#14233a; background:radial-gradient(ellipse at 10% 0%,#e3efff,transparent 38%),linear-gradient(180deg,#f3f7fc,#e9f0f8); }
-    body.light-mode::before { opacity:.35; background-image:linear-gradient(rgba(47,75,112,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(47,75,112,.08) 1px,transparent 1px); }
-    body.light-mode .site-header { background:linear-gradient(115deg,#eaf3ff,#dcecff 55%,#eafaf7); }
-    body.light-mode .site-header h1 { color:#142b49; }
-    body.light-mode .site-header p { color:#58708f; }
-    body.light-mode .live-strip,body.light-mode .chart-tools { background:rgba(255,255,255,.82); }
-    body.light-mode .live-clock { color:#14233a; }
-    body.light-mode .insight-card,body.light-mode .result-card,body.light-mode .result-card.featured { background:linear-gradient(145deg,#fff,#edf4fb); color:#172b45; border-color:#d3dfed; }
-    body.light-mode .insight-card strong,body.light-mode .market-name,body.light-mode .featured .market-name { color:#172b45; }
-    body.light-mode .section-title { color:#172b45; }
-    body.light-mode .market-time,body.light-mode .yesterday-today,body.light-mode .insight-card small { color:#647a98; }
-    body.light-mode .chart-wrap { background:#fff; border-color:#d2deed; }
-    body.light-mode table { color:#172b45; }
-    body.light-mode th { background:#dce9f8; color:#245b70; border-color:#d2deed; }
-    body.light-mode td,body.light-mode tbody tr:nth-child(even) td { background:#fff; color:#172b45; border-color:#e4ebf3; }
-    body.light-mode td:first-child { background:#eaf3fc; color:#246d72; }
-    body.light-mode footer { background:#e4edf7; color:#536b8a; }
-    body.light-mode .chart-tools select,body.light-mode .clear-filter { background:#f4f8fd; color:#263d5a; }
-    body.light-mode .search-box { background:#f6f9fd; }
-    body.light-mode .search-box input { color:#172b45; }
-
-
-    /* LARGE INDIA CLOCK + MONTH CALENDAR */
-    .time-center { width:min(100% - 28px,1120px); margin:22px auto 28px; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(280px,.9fr); gap:14px; }
-    .time-panel,.calendar-panel { position:relative; overflow:hidden; border:1px solid rgba(116,159,213,.24); border-radius:22px; background:linear-gradient(145deg,rgba(20,36,59,.98),rgba(9,17,31,.98)); box-shadow:0 18px 45px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.05); }
-    .time-panel::before,.calendar-panel::before { content:""; position:absolute; inset:0 0 auto; height:2px; background:linear-gradient(90deg,transparent,#61f1d2,#8ea2ff,transparent); }
-    .time-panel { padding:19px 22px 15px; }
-    .time-panel-top,.clock-footer,.calendar-top,.calendar-month-row,.calendar-bottom { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-    .time-kicker { color:#8fa8c9; font:800 9px Inter,Arial,sans-serif; letter-spacing:2px; }
-    .time-live-dot,.clock-pulse { display:inline-block; width:7px; height:7px; margin-right:7px; border-radius:50%; background:#62f0ce; box-shadow:0 0 12px #62f0ce; vertical-align:1px; }
-    .tick-toggle { border:1px solid rgba(99,245,210,.3); border-radius:999px; background:rgba(99,245,210,.08); color:#8af4db; padding:8px 12px; font:800 9px Inter,Arial,sans-serif; letter-spacing:1px; cursor:pointer; }
-    .tick-toggle.active { background:rgba(99,245,210,.18); box-shadow:0 0 18px rgba(99,245,210,.12); }
-    .big-clock-wrap { display:flex; align-items:center; justify-content:center; gap:clamp(18px,4vw,42px); padding:22px 0 19px; }
-    .analog-clock { position:relative; flex:0 0 auto; width:clamp(145px,22vw,205px); aspect-ratio:1; border-radius:50%; border:1px solid rgba(127,177,221,.42); background:radial-gradient(circle at 50% 45%,#203958 0%,#12243d 62%,#0a1527 100%); box-shadow:0 0 0 7px rgba(98,160,210,.045),0 0 0 12px rgba(98,160,210,.025),inset 0 0 30px rgba(0,0,0,.5),0 0 35px rgba(73,211,193,.08); }
-    .analog-clock::before { content:""; position:absolute; inset:8px; border:1px solid rgba(143,183,222,.14); border-radius:50%; }
-    .analog-clock::after { content:"IST"; position:absolute; left:50%; top:27%; transform:translateX(-50%); color:#7c9abf; font:800 8px Inter,Arial,sans-serif; letter-spacing:2px; }
-    .clock-mark { position:absolute; z-index:1; color:#c7d9ed; font:800 12px ui-monospace,monospace; }
-    .m12 { top:10px; left:50%; transform:translateX(-50%); } .m3 { right:12px; top:50%; transform:translateY(-50%); }
-    .m6 { bottom:10px; left:50%; transform:translateX(-50%); } .m9 { left:12px; top:50%; transform:translateY(-50%); }
-    .clock-hand { position:absolute; z-index:2; left:50%; bottom:50%; transform-origin:50% 100%; border-radius:8px; }
-    .hour-hand { width:5px; height:25%; margin-left:-2.5px; background:#e7f2ff; }
-    .minute-hand { width:3px; height:34%; margin-left:-1.5px; background:#77e9d2; }
-    .second-hand { width:1.5px; height:39%; margin-left:-.75px; background:#ff9f9f; }
-    .clock-pin { position:absolute; z-index:3; left:50%; top:50%; width:10px; height:10px; margin:-5px; border-radius:50%; background:#eaf8ff; border:2px solid #63e8d1; box-shadow:0 0 10px rgba(99,245,210,.7); }
-    .digital-time { min-width:0; text-align:left; }
-    .digital-time-value { color:#f4f8ff; font:900 clamp(30px,5.6vw,57px)/1 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:-2px; font-variant-numeric:tabular-nums; text-shadow:0 0 28px rgba(99,245,210,.17); white-space:nowrap; }
-    .digital-time-meta { display:flex; align-items:center; gap:9px; margin-top:9px; color:#7df0d2; font:800 11px Inter,Arial,sans-serif; letter-spacing:1px; }
-    .time-zone-tag { border:1px solid rgba(130,161,205,.2); border-radius:999px; padding:4px 7px; color:#9eb2d0; font-size:8px; }
-    .digital-date-line { margin-top:15px; color:#9cb1cf; font:800 10px Inter,Arial,sans-serif; letter-spacing:1.5px; }
-    .clock-footer { border-top:1px solid rgba(137,166,207,.14); padding-top:12px; color:#849bb9; font:800 8px Inter,Arial,sans-serif; letter-spacing:1.2px; }
-    .tick-hint { margin-top:10px; color:#6f86a7; font:10px Inter,Arial,sans-serif; text-align:center; }
-    .calendar-panel { padding:19px 18px 15px; }
-    .calendar-top h3 { margin:5px 0 0; color:#f1f6ff; font:850 23px Inter,Arial,sans-serif; letter-spacing:-.7px; }
-    .calendar-nav { display:flex; gap:7px; }
-    .calendar-nav button { width:33px; height:33px; border:1px solid rgba(130,161,205,.25); border-radius:10px; background:rgba(255,255,255,.045); color:#a8c0de; font-size:23px; line-height:1; cursor:pointer; }
-    .calendar-month-row { margin:20px 0 13px; }
-    .calendar-month-row strong { color:#73ead0; font:900 12px Inter,Arial,sans-serif; letter-spacing:1.6px; }
-    .calendar-month-row span { color:#91a6c5; font:800 8px Inter,Arial,sans-serif; letter-spacing:1px; }
-    .calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; }
-    .calendar-day-name { padding:6px 0; color:#8198b8; text-align:center; font:800 9px Inter,Arial,sans-serif; }
-    .calendar-day { display:grid; place-items:center; min-height:34px; border:1px solid transparent; border-radius:10px; color:#d4e0f1; font:700 11px ui-monospace,monospace; }
-    .calendar-day.muted { color:#455873; }
-    .calendar-day.today { border-color:rgba(99,245,210,.65); background:linear-gradient(145deg,rgba(99,245,210,.2),rgba(99,245,210,.07)); color:#8ff5dc; font-weight:900; box-shadow:0 0 16px rgba(99,245,210,.08); }
-    .calendar-bottom { justify-content:flex-start; margin-top:14px; padding-top:12px; border-top:1px solid rgba(137,166,207,.14); color:#8197b5; font:800 8px Inter,Arial,sans-serif; letter-spacing:1px; }
-    .calendar-bottom strong { margin-left:auto; color:#c5d5e9; font:700 10px Inter,Arial,sans-serif; letter-spacing:0; }
-    .calendar-today-dot { width:7px; height:7px; border-radius:50%; background:#63f0d0; box-shadow:0 0 9px #63f0d0; }
-    body.light-mode .time-panel,body.light-mode .calendar-panel { background:linear-gradient(145deg,#fff,#edf4fb); border-color:#d1dfed; }
-    body.light-mode .digital-time-value,body.light-mode .calendar-top h3 { color:#182e4a; }
-    body.light-mode .analog-clock { background:radial-gradient(circle at 50% 45%,#f7fbff,#dce9f7); border-color:#b6cbe1; }
-    body.light-mode .clock-mark { color:#29415f; }
-    body.light-mode .analog-clock::after { color:#6d86a5; }
-    body.light-mode .hour-hand { background:#29415f; }
-    body.light-mode .calendar-day { color:#29415f; }
-    body.light-mode .calendar-day.muted { color:#a8b7c9; }
-    body.light-mode .calendar-day.today { color:#087b69; background:#dcf8f0; }
-    body.light-mode .calendar-bottom strong { color:#29415f; }
-    @media(max-width:760px) {
-      .time-center { width:calc(100% - 20px); grid-template-columns:1fr; margin:14px auto 22px; gap:10px; }
-      .time-panel { padding:16px 13px 13px; }
-      .big-clock-wrap { gap:16px; padding:19px 0 16px; }
-      .analog-clock { width:clamp(128px,38vw,170px); }
-      .digital-time-value { font-size:clamp(27px,7vw,42px); letter-spacing:-1.5px; }
-      .digital-date-line { font-size:8px; letter-spacing:.8px; }
-      .calendar-panel { padding:16px 14px 13px; }
-      .calendar-day { min-height:37px; }
-    }
-    @media(max-width:360px) {
-      .big-clock-wrap { flex-direction:column; gap:17px; }
-      .digital-time { text-align:center; }
-      .digital-time-meta { justify-content:center; }
-    }
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131f">
+<title>Order & Payment</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d32;--line:#2b3654;--text:#f5f7ff;--muted:#aab5d0;--gold:#f4c76b;--green:#45d49a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#26365c 0,transparent 36%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:24px 16px 48px}.brand{display:flex;align-items:center;gap:12px;margin:8px 0 22px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#f6d88c,#a8752c);display:grid;place-items:center;color:#171717;font-weight:900}
+h1{font-size:clamp(26px,6vw,38px);margin:0}.sub{color:var(--muted);margin:4px 0 22px}.card{background:linear-gradient(160deg,#19233b,#11182a);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 16px 45px #0003}
+h2{font-size:19px;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin:12px 0}label{display:block;font-weight:650;margin-bottom:6px}.hint{font-size:13px;color:var(--muted)}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:#0d1426;color:var(--text);font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+button,.btn{border:0;border-radius:12px;padding:13px 16px;font:700 15px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary{background:linear-gradient(135deg,#f6d88c,#d9a84f);color:#171717;width:100%}.secondary{background:#263451;color:var(--text);width:100%}.paybox{background:#0d1426;border:1px dashed #64718f;border-radius:14px;padding:14px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.amount{font-size:24px;font-weight:850;color:var(--gold)}.notice{font-size:13px;color:var(--muted);margin-top:12px}.status{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#123b32;color:#b9ffe4}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.card{padding:16px}}
+</style>
 </head>
 <body>
+<main class="wrap">
+  <div class="brand"><div class="logo">O</div><div><h1>Order Portal</h1><div class="hint">Simple • Secure • Manual payment review</div></div></div>
+  <p class="sub">अपना ऑर्डर चुनें, UPI से भुगतान करें और UTR / Transaction ID भेजें। भुगतान की पुष्टि के बाद ही ऑर्डर स्वीकार होगा।</p>
 
-  <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
-  <section class="welcome-screen" id="welcomeScreen" aria-label="Welcome">
-    <div class="welcome-panel">
-      <div class="welcome-kicker">A Royal Welcome</div>
-      <h2>SATTA KING<br>दुनिया का बादशाह</h2>
-      <p>हमारी वेबसाइट में आपका स्वागत है। आगे बढ़ने के लिए नीचे क्लिक करें।</p>
-      <button class="start-website" id="startWebsite" type="button">START WEBSITE</button>
+  <section class="card">
+    <h2>1. ऑर्डर की जानकारी</h2>
+    <div class="field"><label for="customer">आपका नाम</label><input id="customer" placeholder="पूरा नाम"></div>
+    <div class="grid">
+      <div class="field"><label for="phone">मोबाइल नंबर</label><input id="phone" inputmode="tel" placeholder="10 अंकों का नंबर"></div>
+      <div class="field"><label for="item">प्रोडक्ट / सर्विस</label>
+        <select id="item">
+          <option value="Standard Order" data-price="99">Standard Order — ₹99</option>
+          <option value="Premium Order" data-price="199">Premium Order — ₹199</option>
+          <option value="Custom Order" data-price="299">Custom Order — ₹299</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label for="notes">ऑर्डर नोट (वैकल्पिक)</label><textarea id="notes" rows="2" placeholder="अपनी जरूरत लिखें"></textarea></div>
+    <div class="row"><span>कुल राशि</span><span class="amount" id="total">₹99</span></div>
+  </section>
+
+  <section class="card">
+    <h2>2. UPI भुगतान</h2>
+    <div class="paybox">
+      <div class="hint">भुगतान करने के लिए UPI ID</div>
+      <div class="row" style="margin:5px 0 12px"><strong id="upiText">YOUR-UPI-ID@BANK</strong><button class="secondary" style="width:auto;padding:9px 12px" id="copyBtn" type="button">Copy</button></div>
+      <a class="btn primary" id="payBtn" href="#" style="width:100%">UPI ऐप से भुगतान करें</a>
+      <div class="notice">UPI ID कोड में placeholder है। अपनी सही UPI ID डालने के बाद ही भुगतान लिंक इस्तेमाल करें।</div>
     </div>
   </section>
 
-<header class="site-header">
-    <h1>Satta 786 Result Chart</h1>
-    <p>DAILY RESULT • OPEN & CLOSE • RECORD CHART</p>
-  </header>
-
-  <div class="live-strip" aria-label="Live website information">
-    <div class="live-status"><span class="status-dot"></span> SYSTEM ONLINE</div>
-    <div class="live-date" id="liveDate">--</div>
-    <div class="live-clock" id="liveClock">--:--:--</div>
-    <button class="theme-switch" id="themeSwitch" type="button" aria-label="Toggle light and dark theme">☼ <span>LIGHT MODE</span></button>
-  </div>
-
-
-  <section class="time-center" aria-label="India clock and calendar">
-    <div class="time-panel">
-      <div class="time-panel-top">
-        <span class="time-kicker"><i class="time-live-dot"></i> INDIA STANDARD TIME</span>
-        <button id="tickToggle" class="tick-toggle" type="button" aria-pressed="false">♫ SOUND OFF</button>
-      </div>
-      <div class="big-clock-wrap">
-        <div class="analog-clock" id="analogClock" aria-label="Analog clock showing India time">
-          <span class="clock-mark m12">12</span><span class="clock-mark m3">3</span>
-          <span class="clock-mark m6">6</span><span class="clock-mark m9">9</span>
-          <span class="clock-hand hour-hand" id="hourHand"></span>
-          <span class="clock-hand minute-hand" id="minuteHand"></span>
-          <span class="clock-hand second-hand" id="secondHand"></span>
-          <span class="clock-pin"></span>
-        </div>
-        <div class="digital-time">
-          <div class="digital-time-value" id="indiaDigital">--:--:--</div>
-          <div class="digital-time-meta"><span id="indiaAmPm">--</span><span class="time-zone-tag">UTC +05:30</span></div>
-          <div class="digital-date-line" id="indiaDateLine">LOADING INDIA DATE</div>
-        </div>
-      </div>
-      <div class="clock-footer">
-        <span><b class="clock-pulse"></b> LIVE CLOCK</span>
-        <span>ASIA / KOLKATA</span>
-        <span id="clockSeconds">SECONDS: --</span>
-      </div>
-      <div class="tick-hint" id="tickHint">Tap SOUND ON to hear a soft tick-tick every second</div>
-    </div>
-    <div class="calendar-panel">
-      <div class="calendar-top">
-        <div><span class="time-kicker">DATE PLANNER</span><h3>Calendar</h3></div>
-        <div class="calendar-nav">
-          <button id="calPrev" type="button" aria-label="Previous month">‹</button>
-          <button id="calNext" type="button" aria-label="Next month">›</button>
-        </div>
-      </div>
-      <div class="calendar-month-row"><strong id="calendarMonth">MONTH YEAR</strong><span id="calendarToday">TODAY</span></div>
-      <div class="calendar-grid" id="calendarGrid" aria-label="Monthly calendar"></div>
-      <div class="calendar-bottom"><span class="calendar-today-dot"></span> TODAY IN INDIA <strong id="calendarFullDate">--</strong></div>
-    </div>
+  <section class="card">
+    <h2>3. भुगतान विवरण भेजें</h2>
+    <div class="field"><label for="utr">UTR / Transaction ID</label><input id="utr" placeholder="भुगतान के बाद मिला UTR नंबर"></div>
+    <div class="field"><label for="proof">भुगतान का स्क्रीनशॉट (वैकल्पिक)</label><input id="proof" type="file" accept="image/*"></div>
+    <button class="primary" id="submitBtn" type="button">ऑर्डर विवरण WhatsApp पर भेजें</button>
+    <div class="status" id="status"></div>
+    <p class="notice">यह static HTML पेज है। यह अपने-आप भुगतान verify या balance credit नहीं करता। एडमिन UTR को अपने UPI ऐप / बैंक रिकॉर्ड में जाँचकर ही ऑर्डर approve करे।</p>
   </section>
+  <footer>Order Portal • Demo template. अपने वास्तविक प्रोडक्ट, कीमत, UPI ID और WhatsApp नंबर सेट करें।</footer>
+</main>
+<script>
+/* SETUP: नीचे अपनी UPI ID और WhatsApp नंबर (country code सहित, बिना +) भरें। */
+const UPI_ID = "YOUR-UPI-ID@BANK";
+const PAYEE_NAME = "Your Store";
+const WHATSAPP_NUMBER = "91XXXXXXXXXX";
 
-  <main>
-    <section class="insight-grid" aria-label="Chart overview">
-      <article class="insight-card"><span class="insight-label">TOTAL MARKETS</span><strong id="marketCount">07</strong><small>Tracked today</small></article>
-      <article class="insight-card"><span class="insight-label">CHART RECORDS</span><strong id="recordCount">30</strong><small>Dates listed</small></article>
-      <article class="insight-card"><span class="insight-label">LAST UPDATED</span><strong class="update-value" id="updateStamp">TODAY</strong><small>Local device time</small></article>
-    </section>
-
-    <h2 class="section-title">Today Result</h2>
-    <section class="today-grid" id="todayResults" aria-label="Today's market results"></section>
-
-    <div class="chart-heading">
-      <div>
-        <span class="eyebrow">ARCHIVE / DATA CENTER</span>
-        <h2 class="section-title">Daily Result Chart</h2>
-      </div>
-      <span class="archive-chip">● RECORD VIEW</span>
-    </div>
-    <div class="chart-tools">
-      <label class="search-box"><span>⌕</span><input id="chartSearch" type="search" placeholder="Search date or number..." autocomplete="off"></label>
-      <select id="marketFilter" aria-label="Filter chart market">
-        <option value="all">All markets</option>
-        <option value="1">Sitapur</option>
-        <option value="2">Disawer</option>
-        <option value="3">Faridabad</option>
-        <option value="4">Ghaziabad</option>
-        <option value="5">Gali</option>
-        <option value="6">Ayodhya DK</option>
-      </select>
-      <button class="clear-filter" id="clearFilters" type="button">RESET FILTERS ↺</button>
-    </div>
-    <div class="chart-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Sitapur</th>
-            <th>Disawer</th>
-            <th>Faridabad</th>
-            <th>Ghaziabad</th>
-            <th>Gali</th>
-            <th>Ayodhya DK</th>
-          </tr>
-        </thead>
-        <tbody id="chartRows"></tbody>
-      </table>
-    </div>
-    <p class="note">For information and record display only. Results shown are manually maintained.</p>
-  </main>
-
-  <button class="scroll-top" id="scrollTop" type="button" aria-label="Back to top">↑</button>
-  <footer>© <span id="year"></span> Satta 786 Result Chart • DIGITAL ARCHIVE</footer>
-
-  <script>
-    /*
-      EDIT RESULTS HERE:
-      1) Today cards: change open and close values below.
-      2) Daily chart: add/edit rows in chartData.
-      Keep numbers inside quotes so values like "04" and "07" keep their zero.
-      Leave a value as "" when no result is available.
-    */
-    const todayData = [
-      { name: "Sitapur", time: "07:00 PM", open: "25", close: "--", featured: true },
-      { name: "Disawer", time: "05:10 AM", open: "64", close: "--" },
-      { name: "gali", time: "12:00 AM", open: "20", close: "--" },
-      { name: "Ghaziabad", time: "11:00 PM", open: "98", close: "--" },
-      { name: "Faridabad", time: "06:20 PM", open: "98", close: "--" },
-      { name: "Ayodhya DK", time: "07:20 PM", open: "27", close: "--" },
-      { name: "Taj", time: "03:15 PM", open: "21", close: "67" }
-    ];
-
-    // Date, Sitapur, Disawer, Faridabad, Ghaziabad, Gali, Ayodhya DK
-    const chartData = [
-      ["01-12", "22", "72", 18, "66", "06", "55"],
-      ["02-12", "05", "33", "59", "79", "98", "93"],
-      ["03-12", "66", "23", "12", "16", "49", "99"],
-      ["04-12", "50", "52", "46", "16", "93", "64"],
-      ["05-12", "25", "24", "77", "26", "57", "27"],
-      ["06-12", "52", "20", "93", "22", "68", "72"],
-      ["07-12", "25", "64", "98", "98", "20", "27"],
-      ["08-12", "", "", "", "", "", ""],
-      ["09-12", "", "", "", "", "", ""],
-      ["10-12", "", "", "", "", "", ""],
-      ["11-12", "", "", "", "", "", ""],
-      ["12-12", "", "", "", "", "", ""],
-      ["13-12", "", "", "", "", "", ""],
-      ["14-12", "", "", "", "", "", ""],
-      ["15-12", "", "", "", "", "", ""],
-      ["16-12", "", "", "", "", "", ""],
-      ["17-12", "", "", "", "", "", ""],
-      ["18-12", "", "", "", "", "", ""],
-      ["19-12", "", "", "", "", "", ""],
-      ["20-12", "", "", "", "", "", ""],
-      ["21-12", "", "", "", "", "", ""],
-      ["22-12", "", "", "", "", "", ""],
-      ["23-12", "", "", "", "", "", "", ""],
-      ["24-12", "", "", "", "", "", ""],
-      ["25-12", "", "", "", "", "", ""],
-      ["26-12", "", "", "", "", "", ""],
-      ["27-12", "", "", "", "", "", ""],
-      ["28-12", "", "", "", "", "", ""],
-      ["29-12", "", "", "", "", "", ""],
-      ["30-12", "", "", "", "", "", ""]
-    ];
-
-    const todayContainer = document.getElementById("todayResults");
-    todayData.forEach(item => {
-      const card = document.createElement("article");
-      card.className = "result-card" + (item.featured ? " featured" : "");
-      const close = item.close ? item.close : "";
-      card.innerHTML = `
-        <div>
-          <div class="market-name">${item.name}</div>
-          <div class="market-time">( ${item.time} )</div>
-        </div>
-        <div>
-          <div class="yesterday-today">कल <span class="dot">●</span> आज</div>
-          <div class="numbers">
-            <span class="open-number">{ ${item.open || "--"} }</span>
-            <span class="arrow"> ➜ </span>
-            <span class="close-number">[ ${close || "--"} ]</span>
-          </div>
-        </div>
-      `;
-      todayContainer.appendChild(card);
-    });
-
-    const rows = document.getElementById("chartRows");
-    chartData.forEach(record => {
-      const tr = document.createElement("tr");
-      record.forEach((value, index) => {
-        const td = document.createElement("td");
-        td.textContent = value || (index === 0 ? "" : "");
-        if (!value) td.className = "blank";
-        tr.appendChild(td);
-      });
-      rows.appendChild(tr);
-    });
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
-
-  <script>
-    (() => {
-      const layer = document.getElementById("petalLayer");
-      const welcome = document.getElementById("welcomeScreen");
-      const start = document.getElementById("startWebsite");
-
-      // Gentle continuous flower shower, with no interaction-blocking layer.
-      const petalCount = 22;
-      for (let i = 0; i < petalCount; i++) {
-        const petal = document.createElement("span");
-        petal.className = "falling-petal" + (i % 5 === 0 ? " gold" : "");
-        petal.style.setProperty("--left", (Math.random() * 100) + "vw");
-        petal.style.setProperty("--size", (9 + Math.random() * 10) + "px");
-        petal.style.setProperty("--duration", (10 + Math.random() * 9) + "s");
-        petal.style.setProperty("--delay", (-Math.random() * 18) + "s");
-        petal.style.setProperty("--turn", (Math.random() * 360) + "deg");
-        petal.style.setProperty("--sway", (-55 + Math.random() * 110) + "px");
-        layer.appendChild(petal);
-      }
-
-      // A soft mechanical clock tick. Audio starts on the START WEBSITE tap,
-      // because mobile browsers block sound that tries to autoplay on page load.
-      let tickAudio = null;
-      let tickTimer = null;
-      let tickEnabled = false;
-      function makeTick() {
-        if (!tickAudio) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          tickAudio = new AudioCtx();
-        }
-        if (tickAudio.state === "suspended") tickAudio.resume();
-        const now = tickAudio.currentTime;
-        const osc = tickAudio.createOscillator();
-        const gain = tickAudio.createGain();
-        osc.type = "square";
-        osc.frequency.setValueAtTime(1450, now);
-        osc.frequency.exponentialRampToValueAtTime(720, now + 0.018);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.11, now + 0.002);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
-        osc.connect(gain);
-        gain.connect(tickAudio.destination);
-        osc.start(now);
-        osc.stop(now + 0.04);
-      }
-      function startTicking() {
-        if (tickEnabled) return;
-        tickEnabled = true;
-        makeTick();
-        tickTimer = window.setInterval(makeTick, 1000);
-        const toggle = document.getElementById("tickToggle");
-        if (toggle) {
-          toggle.textContent = "♫ SOUND ON";
-          toggle.classList.add("active");
-          toggle.setAttribute("aria-pressed", "true");
-        }
-        const hint = document.getElementById("tickHint");
-        if (hint) hint.textContent = "CLOCK SOUND ACTIVE · TICK TICK";
-      }
-      function stopTicking() {
-        tickEnabled = false;
-        if (tickTimer) window.clearInterval(tickTimer);
-        tickTimer = null;
-        const toggle = document.getElementById("tickToggle");
-        if (toggle) {
-          toggle.textContent = "♫ SOUND OFF";
-          toggle.classList.remove("active");
-          toggle.setAttribute("aria-pressed", "false");
-        }
-        const hint = document.getElementById("tickHint");
-        if (hint) hint.textContent = "Tap SOUND ON to hear the clock";
-      }
-      const soundButton = document.getElementById("tickToggle");
-      if (soundButton) soundButton.addEventListener("click", () => {
-        if (tickEnabled) stopTicking();
-        else startTicking();
-      });
-
-      start.addEventListener("click", () => {
-        welcome.classList.add("is-hidden");
-        startTicking();
-
-        // Browsers require a user gesture before speech playback.
-        if ("speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-          const message = "सट्टा किंग दुनिया का बादशाह वेबसाइट में आपका स्वागत है। ";
-          const voice = new SpeechSynthesisUtterance(message);
-          voice.lang = "hi-IN";
-          voice.rate = 0.90;
-          voice.pitch = 1.35;
-          voice.volume = 1;
-          window.speechSynthesis.speak(voice);
-        }
-      });
-    })();
-  </script>
-
-
-  <script>
-    (() => {
-      const clock = document.getElementById("liveClock");
-      const date = document.getElementById("liveDate");
-      const stamp = document.getElementById("updateStamp");
-      const updateClock = () => {
-        const now = new Date();
-        clock.textContent = now.toLocaleTimeString("en-IN", {hour12:true});
-        date.textContent = now.toLocaleDateString("en-IN", {weekday:"short", day:"2-digit", month:"short", year:"numeric"}).toUpperCase();
-        stamp.textContent = now.toLocaleTimeString("en-IN", {hour:"2-digit", minute:"2-digit"});
-      };
-      updateClock();
-      setInterval(updateClock, 1000);
-
-      document.getElementById("marketCount").textContent = String(todayData.length).padStart(2,"0");
-      document.getElementById("recordCount").textContent = String(chartData.length).padStart(2,"0");
-
-      const search = document.getElementById("chartSearch");
-      const market = document.getElementById("marketFilter");
-      const rows = [...document.querySelectorAll("#chartRows tr")];
-      const applyFilters = () => {
-        const q = search.value.trim().toLowerCase();
-        const marketIndex = market.value === "all" ? -1 : Number(market.value);
-        rows.forEach(row => {
-          const cells = [...row.cells];
-          const textMatch = !q || cells.some(cell => cell.textContent.toLowerCase().includes(q));
-          const marketMatch = marketIndex < 0 || (cells[marketIndex] && (!q || cells[marketIndex].textContent.toLowerCase().includes(q)) || !q);
-          row.hidden = !(textMatch && marketMatch);
-          cells.forEach((cell, index) => { cell.hidden = marketIndex >= 0 && index !== 0 && index !== marketIndex; });
-        });
-        document.querySelectorAll("thead th").forEach((th,index) => { th.hidden = marketIndex >= 0 && index !== 0 && index !== marketIndex; });
-      };
-      search.addEventListener("input", applyFilters);
-      market.addEventListener("change", applyFilters);
-      document.getElementById("clearFilters").addEventListener("click", () => {
-        search.value = ""; market.value = "all"; applyFilters();
-      });
-
-      const themeButton = document.getElementById("themeSwitch");
-      const savedTheme = localStorage.getItem("satta786-theme");
-      if (savedTheme === "light") document.body.classList.add("light-mode");
-      const syncThemeLabel = () => {
-        const light = document.body.classList.contains("light-mode");
-        themeButton.innerHTML = light ? "☾ <span>DARK MODE</span>" : "☼ <span>LIGHT MODE</span>";
-      };
-      syncThemeLabel();
-      themeButton.addEventListener("click", () => {
-        document.body.classList.toggle("light-mode");
-        localStorage.setItem("satta786-theme", document.body.classList.contains("light-mode") ? "light" : "dark");
-        syncThemeLabel();
-      });
-
-      const topButton = document.getElementById("scrollTop");
-      window.addEventListener("scroll", () => topButton.classList.toggle("visible", window.scrollY > 450), {passive:true});
-      topButton.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
-    })();
-  </script>
-
-</body>
-</html>
+const item = document.getElementById('item');
+const total = document.getElementById('total');
+const upiText = document.getElementById('upiText');
+const payBtn = document.getElementById('payBtn');
+function amount(){return Number(item.selectedOptions[0].dataset.price || 0)}
+function refresh(){
+  total.textContent = "₹" + amount();
+  upiText.textContent = UPI_ID;
+  const params = new URLSearchParams({pa:UPI_ID,pn:PAYEE_NAME,am:amount().toFixed(2),cu:"INR",tn:"Website order"});
+  payBtn.href = "upi://pay?" + params.toString();
+}
+item.addEventListener('change',refresh); refresh();
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(UPI_ID);document.getElementById('copyBtn').textContent='Copied';}
+  catch(e){alert('UPI ID: '+UPI_ID);}
+});
+document.getElementById('submitBtn').addEventListener('click',()=>{
+  const name=document.getElementById('customer').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const utr=document.getElementById('utr').value.trim();
+  if(!name||!phone||!utr){alert('कृपया नाम, मोबाइल नंबर और UTR भरें।');return;}
+  if(UPI_ID.includes('YOUR-UPI')||WHATSAPP_NUMBER.includes('X')){alert('पहले HTML में UPI_ID और WHATSAPP_NUMBER सेट करें।');return;}
+  const msg=[
+    'NEW ORDER REQUEST',
+    'Name: '+name,
+    'Phone: '+phone,
+    'Item: '+item.value,
+    'Amount: ₹'+amount(),
+    'UTR / Transaction ID: '+utr,
+    'Notes: '+document.getElementById('notes').value.trim(),
+    'Status: Pending manual verification'
+  ].join('\n');
+  const url='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg);
+  document.getElementById('status').style.display='block';
+  document.getElementById('status').textContent='WhatsApp खुल रहा है। संदेश भेजने से पहले विवरण जाँच लें।';
+  window.open(url,'_blank');
+});
+</script>
+</body></html>
