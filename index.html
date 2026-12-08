@@ -527,6 +527,151 @@
       .digital-time-meta { justify-content:center; }
     }
 
+
+    /* Complete 12-hour dial, date selection and festival planner */
+    .clock-numerals { position:absolute; inset:0; z-index:1; pointer-events:none; }
+    .clock-numeral { position:absolute; width:22px; height:22px; display:grid; place-items:center;
+      color:#dceaff; font:900 12px ui-monospace,monospace; text-shadow:0 1px 8px rgba(0,0,0,.45);
+      transform:translate(-50%,-50%); }
+    .clock-numeral.major { color:#8ff5dc; font-size:13px; }
+    .calendar-day { cursor:pointer; position:relative; transition:background .18s,border-color .18s,transform .18s; }
+    .calendar-day:hover { border-color:rgba(99,245,210,.35); background:rgba(99,245,210,.09); transform:translateY(-1px); }
+    .calendar-day.selected { border-color:#8c9cff; background:rgba(140,156,255,.16); color:#dce3ff; }
+    .calendar-day.today.selected { border-color:#63f5d2; background:rgba(99,245,210,.2); color:#8ff5dc; }
+    .calendar-day.has-festival::after { content:""; position:absolute; bottom:3px; width:4px; height:4px; border-radius:50%; background:#ffc66d; box-shadow:0 0 7px #ffc66d; }
+    .festival-feature { margin-top:13px; padding:13px; border:1px solid rgba(255,198,109,.2); border-radius:14px;
+      background:linear-gradient(135deg,rgba(255,198,109,.09),rgba(99,245,210,.045)); }
+    .festival-feature-label { color:#ffc66d; font:800 8px Inter,Arial,sans-serif; letter-spacing:1.8px; }
+    .festival-feature-name { margin-top:6px; color:#f4f8ff; font:850 16px Inter,Arial,sans-serif; }
+    .festival-feature-date { margin-top:4px; color:#9db2ce; font:11px Inter,Arial,sans-serif; }
+    .festival-countdown { margin-top:9px; color:#8ff5dc; font:900 11px ui-monospace,monospace; }
+    .selected-date-info { min-height:35px; margin-top:10px; color:#9db2ce; font:11px/1.55 Inter,Arial,sans-serif; }
+    .festival-list-section { width:min(100% - 28px,1120px); margin:0 auto 30px; }
+    .festival-list-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+    .festival-list-card { padding:13px 14px; border:1px solid var(--line); border-radius:14px;
+      background:linear-gradient(145deg,rgba(22,34,55,.92),rgba(13,22,38,.9)); }
+    .festival-list-card strong { display:block; color:#f0f6ff; font:800 13px Inter,Arial,sans-serif; }
+    .festival-list-card span { display:block; margin-top:5px; color:#8ff5dc; font:10px Inter,Arial,sans-serif; }
+    .festival-list-card small { display:block; margin-top:5px; color:#8b9fbc; font:10px Inter,Arial,sans-serif; }
+    body.light-mode .clock-numeral { color:#29415f; text-shadow:none; }
+    body.light-mode .clock-numeral.major { color:#087b69; }
+    body.light-mode .festival-feature-name,body.light-mode .festival-list-card strong { color:#172b45; }
+    body.light-mode .festival-feature-date,body.light-mode .selected-date-info,body.light-mode .festival-list-card small { color:#647a98; }
+    body.light-mode .festival-list-card { background:linear-gradient(145deg,#fff,#edf4fb); border-color:#d3dfed; }
+    @media(max-width:760px) { .festival-list-section { width:calc(100% - 20px); } .festival-list-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:420px) { .festival-list-grid { grid-template-columns:1fr; } }
+
+
+
+    /* ROYAL NOIR THEME — premium gold + violet visual refresh */
+    :root { --bg:#090711; --panel:#171222; --line:rgba(218,180,104,.22); --muted:#b7a9c8; --accent:#f2c875; --accent2:#b58cff; }
+    body { color:#f8f2ff; background:radial-gradient(ellipse at 12% 0%,rgba(130,70,190,.22),transparent 34%),radial-gradient(ellipse at 90% 16%,rgba(224,170,83,.11),transparent 27%),linear-gradient(180deg,#090711 0%,#100c1b 52%,#080711 100%); }
+    body::before { opacity:.13; background-image:linear-gradient(rgba(215,184,133,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(215,184,133,.09) 1px,transparent 1px); background-size:48px 48px; }
+    .site-header { padding:39px 18px 32px; border-bottom:1px solid rgba(242,200,117,.35); background:radial-gradient(ellipse at 50% -40%,rgba(167,116,255,.27),transparent 65%),linear-gradient(115deg,#100b1c,#21142d 54%,#100c19); box-shadow:0 20px 60px rgba(0,0,0,.42); }
+    .site-header::before { color:rgba(242,200,117,.045); }
+    .site-header::after { width:min(340px,65vw); height:2px; background:linear-gradient(90deg,transparent,#f2c875,#c09aff,#f2c875,transparent); box-shadow:0 0 22px rgba(242,200,117,.5); }
+    .site-header h1 { color:#fff8e9; letter-spacing:-1.5px; text-shadow:0 0 28px rgba(192,154,255,.25); }
+    .site-header p { color:#d0bb9c; letter-spacing:3.2px; }
+    .live-strip { background:rgba(12,9,19,.88); border-color:rgba(242,200,117,.16); color:#c5b7d5; }
+    .live-status { color:#f2d28f; } .status-dot { background:#f2c875; box-shadow:0 0 12px #f2c875; }
+    @keyframes pulseDot { 50%{opacity:.38;box-shadow:0 0 3px #f2c875} }
+    .live-clock { color:#fff1d1; }
+    .theme-switch { border-color:rgba(242,200,117,.35); background:rgba(242,200,117,.07); color:#f4d99e; }
+    main { margin-top:27px; }
+    .insight-card { border-color:rgba(242,200,117,.18); background:linear-gradient(145deg,rgba(38,27,48,.96),rgba(18,13,28,.96)); box-shadow:0 14px 36px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.05); }
+    .insight-card::after { border-color:rgba(242,200,117,.2); box-shadow:0 0 0 12px rgba(242,200,117,.025),0 0 0 25px rgba(181,140,255,.025); }
+    .insight-label,.eyebrow { color:#c7ad82; }
+    .insight-card strong { color:#fff1d1; }
+    .insight-card small { color:#a99ab9; }
+    .section-title { color:#fff2d9; }
+    .result-card,.result-card.featured { border-color:rgba(242,200,117,.2); background:linear-gradient(145deg,rgba(40,28,50,.98),rgba(17,13,27,.98)); box-shadow:0 15px 35px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.055); }
+    .result-card::before { background:linear-gradient(90deg,transparent,#f2c875,#b58cff,#f2c875,transparent); }
+    .result-card:hover { transform:translateY(-5px); border-color:rgba(242,200,117,.58); box-shadow:0 20px 42px rgba(0,0,0,.34),0 0 24px rgba(181,140,255,.1); }
+    .result-card.featured { background:radial-gradient(ellipse at 50% 0%,rgba(181,140,255,.16),transparent 68%),linear-gradient(145deg,#2c1c3b,#171020); border-color:rgba(242,200,117,.48); }
+    .market-name,.featured .market-name { color:#fff0d1; }
+    .market-time { color:#c0afc9; }
+    .yesterday-today { color:#c7b9d1; }
+    .yesterday-today .dot { color:#f2c875; }
+    .numbers,.featured .numbers { color:#fff5df; text-shadow:0 0 18px rgba(242,200,117,.16); }
+    .open-number { color:#fff5df; } .close-number,.featured .close-number { color:#f2c875; }
+    .arrow,.featured .arrow { color:#c09aff; text-shadow:0 0 12px rgba(192,154,255,.55); }
+    .archive-chip { border-color:rgba(242,200,117,.32); color:#f2d28f; }
+    .chart-tools { border-color:rgba(242,200,117,.17); background:rgba(24,17,34,.86); }
+    .search-box { border-color:rgba(242,200,117,.2); background:rgba(8,6,14,.58); }
+    .search-box input { color:#fff3df; }
+    .chart-tools select,.clear-filter { border-color:rgba(242,200,117,.22); background:#21172c; color:#f1dfc2; }
+    .clear-filter { color:#f2d28f; }
+    .chart-wrap { border-color:rgba(242,200,117,.24); background:#100c19; box-shadow:0 18px 42px rgba(0,0,0,.3); }
+    table { color:#f5ebdc; }
+    th { background:linear-gradient(180deg,#392747,#251a32); color:#f2d28f; border-color:rgba(242,200,117,.13); }
+    td { background:rgba(27,19,38,.92); color:#f7efff; border-color:rgba(242,200,117,.1); }
+    tbody tr:nth-child(even) td { background:rgba(39,27,51,.78); }
+    tbody tr:hover td { background:rgba(119,83,151,.24); }
+    td:first-child { background:rgba(54,37,65,.92); color:#f2d28f; }
+    .time-panel,.calendar-panel { border-color:rgba(242,200,117,.24); background:linear-gradient(145deg,rgba(39,27,49,.98),rgba(15,11,23,.99)); box-shadow:0 20px 48px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.05); }
+    .time-panel::before,.calendar-panel::before { background:linear-gradient(90deg,transparent,#f2c875,#b58cff,#f2c875,transparent); }
+    .time-live-dot,.clock-pulse { background:#f2c875; box-shadow:0 0 12px #f2c875; }
+    .digital-time-value { color:#fff1d1; }
+    .analog-clock { border-color:rgba(242,200,117,.48); background:radial-gradient(circle at 50% 45%,#493354 0%,#261b36 62%,#120d1d 100%); box-shadow:0 0 0 7px rgba(242,200,117,.045),0 0 0 12px rgba(181,140,255,.03),inset 0 0 30px rgba(0,0,0,.5),0 0 38px rgba(181,140,255,.1); }
+    .analog-clock::before { border-color:rgba(242,200,117,.2); }
+    .analog-clock::after { color:#d4b982; }
+    .clock-mark { color:#f5e5c7; }
+    .clock-numeral.major { color:#f2c875; }
+    .clock-hand.hour { background:#fff0d1; } .clock-hand.minute { background:#f2c875; } .clock-hand.second { background:#c09aff; }
+    .clock-pin { background:#fff3dc; border-color:#f2c875; box-shadow:0 0 10px rgba(242,200,117,.7); }
+    .clock-footer,.calendar-bottom { border-color:rgba(242,200,117,.14); color:#b7a5c6; }
+    .calendar-top h3 { color:#fff1d1; }
+    .calendar-nav button { border-color:rgba(242,200,117,.25); background:rgba(242,200,117,.06); color:#f2d28f; }
+    .calendar-month-row strong { color:#f2c875; }
+    .calendar-month-row span,.calendar-day-name { color:#b9a8c9; }
+    .calendar-day { color:#eee3f6; }
+    .calendar-day.today { border-color:rgba(242,200,117,.7); background:linear-gradient(145deg,rgba(242,200,117,.2),rgba(242,200,117,.06)); color:#ffe2a4; }
+    .calendar-day.selected { border-color:#b58cff; background:rgba(181,140,255,.18); color:#eadcff; }
+    .calendar-day.has-festival::after { background:#f2c875; box-shadow:0 0 7px #f2c875; }
+    .festival-feature { border-color:rgba(242,200,117,.24); background:linear-gradient(120deg,rgba(242,200,117,.08),rgba(181,140,255,.08)); }
+    .festival-feature-label,.festival-countdown { color:#f2d28f; }
+    .festival-feature-name { color:#fff1d1; }
+    .festival-feature-date { color:#c1b1d0; }
+    .festival-list-card { border-color:rgba(242,200,117,.18); background:linear-gradient(145deg,rgba(39,27,49,.95),rgba(17,12,25,.95)); }
+    .festival-list-card strong { color:#fff1d1; }
+    .festival-list-card span { color:#f2d28f; }
+    .festival-list-card small { color:#b3a3c1; }
+    footer { border-color:rgba(242,200,117,.2); background:#0c0912; color:#b6a5c6; }
+    .scroll-top { border-color:rgba(242,200,117,.5); background:rgba(33,23,44,.96); color:#f2d28f; }
+    .welcome-screen { background:radial-gradient(ellipse at 50% 18%,rgba(181,140,255,.2),transparent 42%),linear-gradient(145deg,#090711,#241631 58%,#080711); }
+    .welcome-panel { border-color:rgba(242,200,117,.48); background:linear-gradient(145deg,rgba(45,31,57,.98),rgba(13,9,19,.99)); box-shadow:0 0 0 7px rgba(242,200,117,.035),0 25px 90px rgba(0,0,0,.68),inset 0 1px rgba(255,255,255,.1); }
+    .welcome-kicker { color:#f2d28f; }
+    .welcome-panel h2 { color:#fff3df; text-shadow:0 0 30px rgba(181,140,255,.2); }
+    .welcome-panel p { color:#c4b5d1; }
+    .start-website { border-color:rgba(255,255,255,.35); color:#21152b; background:linear-gradient(110deg,#f6d995,#e8b85e 52%,#c19aff); box-shadow:0 8px 32px rgba(242,200,117,.2); }
+    .falling-petal { background:#f2c875!important; box-shadow:0 0 12px rgba(242,200,117,.8)!important; }
+    .falling-petal.gold { background:#c09aff!important; }
+    body.light-mode { color:#2c2038; background:radial-gradient(ellipse at 10% 0%,#f5e9d1,transparent 38%),linear-gradient(180deg,#fbf7ef,#f1eafa); }
+    body.light-mode .site-header { background:linear-gradient(115deg,#fff7e7,#f2e8ff 55%,#fff9ec); }
+    body.light-mode .site-header h1 { color:#382348; }
+    body.light-mode .site-header p { color:#826b4d; }
+    body.light-mode .live-strip,body.light-mode .chart-tools { background:rgba(255,252,245,.9); }
+    body.light-mode .live-clock { color:#382348; }
+    body.light-mode .insight-card,body.light-mode .result-card,body.light-mode .result-card.featured { background:linear-gradient(145deg,#fffdf8,#f4edf9); color:#382b45; border-color:#e6d4b4; }
+    body.light-mode .insight-card strong,body.light-mode .market-name,body.light-mode .featured .market-name,body.light-mode .section-title { color:#382348; }
+    body.light-mode .market-time,body.light-mode .yesterday-today,body.light-mode .insight-card small { color:#776785; }
+    body.light-mode .numbers,.light-mode .featured .numbers { color:#392449; }
+    body.light-mode .close-number,body.light-mode .featured .close-number { color:#9b6a19; }
+    body.light-mode .chart-wrap { background:#fffdf9; border-color:#e5d5bc; }
+    body.light-mode th { background:#eee3f2; color:#765321; }
+    body.light-mode td,body.light-mode tbody tr:nth-child(even) td { background:#fffdf9; color:#382b45; border-color:#eee4d6; }
+    body.light-mode td:first-child { background:#f5ecdf; color:#765321; }
+    body.light-mode .time-panel,body.light-mode .calendar-panel,body.light-mode .festival-list-card { background:linear-gradient(145deg,#fffdf8,#f3ebf8); border-color:#e5d5bc; }
+    body.light-mode .digital-time-value,body.light-mode .calendar-top h3,body.light-mode .festival-feature-name,body.light-mode .festival-list-card strong { color:#382348; }
+    body.light-mode .analog-clock { background:radial-gradient(circle at 50% 45%,#fff9eb,#eadcf2); border-color:#d9bd86; }
+    body.light-mode .clock-mark,body.light-mode .calendar-day { color:#493653; }
+    body.light-mode .analog-clock::after { color:#8b6a37; }
+    body.light-mode .calendar-day.today { color:#805a1b; background:#fbf0d8; }
+    body.light-mode .calendar-day.muted { color:#b7aabb; }
+    body.light-mode .festival-feature-date,body.light-mode .selected-date-info,body.light-mode .festival-list-card small { color:#796b83; }
+    body.light-mode footer { background:#f0e7f2; color:#75657f; }
+    @media(max-width:650px) { .site-header { padding:30px 12px 26px; } .site-header p { letter-spacing:1.8px; } }
+
   </style>
 </head>
 <body>
@@ -562,8 +707,7 @@
       </div>
       <div class="big-clock-wrap">
         <div class="analog-clock" id="analogClock" aria-label="Analog clock showing India time">
-          <span class="clock-mark m12">12</span><span class="clock-mark m3">3</span>
-          <span class="clock-mark m6">6</span><span class="clock-mark m9">9</span>
+          <div class="clock-numerals" id="clockNumerals" aria-hidden="true"></div>
           <span class="clock-hand hour-hand" id="hourHand"></span>
           <span class="clock-hand minute-hand" id="minuteHand"></span>
           <span class="clock-hand second-hand" id="secondHand"></span>
@@ -593,7 +737,22 @@
       <div class="calendar-month-row"><strong id="calendarMonth">MONTH YEAR</strong><span id="calendarToday">TODAY</span></div>
       <div class="calendar-grid" id="calendarGrid" aria-label="Monthly calendar"></div>
       <div class="calendar-bottom"><span class="calendar-today-dot"></span> TODAY IN INDIA <strong id="calendarFullDate">--</strong></div>
+      <div class="festival-feature">
+        <div class="festival-feature-label">UPCOMING FESTIVAL</div>
+        <div class="festival-feature-name" id="nextFestivalName">Loading festival calendar…</div>
+        <div class="festival-feature-date" id="nextFestivalDate">—</div>
+        <div class="festival-countdown" id="festivalCountdown">—</div>
+      </div>
+      <div class="selected-date-info" id="selectedDateInfo">किसी तारीख पर टैप करें — उस दिन का त्योहार यहाँ दिखेगा।</div>
     </div>
+  </section>
+
+  <section class="festival-list-section" aria-label="Upcoming Indian festivals">
+    <div class="chart-heading" style="margin-top:0">
+      <div><span class="eyebrow">INDIA • FESTIVAL TRACKER</span><h2 class="section-title">आने वाले त्योहार</h2></div>
+      <span class="archive-chip">2026 — 2027</span>
+    </div>
+    <div class="festival-list-grid" id="festivalList"></div>
   </section>
 
   <main>
@@ -890,6 +1049,141 @@
       const topButton = document.getElementById("scrollTop");
       window.addEventListener("scroll", () => topButton.classList.toggle("visible", window.scrollY > 450), {passive:true});
       topButton.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+    })();
+  </script>
+
+
+  <script>
+    (() => {
+      const TZ = "Asia/Kolkata";
+      const $ = id => document.getElementById(id);
+      const fmt = (date, options) => new Intl.DateTimeFormat("en-IN", {timeZone:TZ, ...options}).format(date);
+      const dateKey = date => {
+        const parts = new Intl.DateTimeFormat("en-CA", {timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(date);
+        const v = Object.fromEntries(parts.map(p => [p.type,p.value]));
+        return `${v.year}-${v.month}-${v.day}`;
+      };
+      const fromKey = key => { const [y,m,d] = key.split("-").map(Number); return new Date(y,m-1,d,12); };
+      const todayKey = () => dateKey(new Date());
+
+      // Festival dates are a practical planner reference; lunar observances can vary by region/moon sighting.
+      const festivals = [
+        ["2026-12-14","Vivah Panchami","हिंदू पर्व"],["2026-12-20","Gita Jayanti & Mokshada Ekadashi","हिंदू पर्व"],
+        ["2026-12-23","Dattatreya Jayanti","हिंदू पर्व"],["2026-12-25","Christmas Day","राष्ट्रीय/धार्मिक पर्व"],
+        ["2027-01-01","New Year's Day","अंतरराष्ट्रीय"],["2027-01-14","Makar Sankranti","भारत"],
+        ["2027-01-15","Pongal","दक्षिण भारत"],["2027-01-26","Republic Day","राष्ट्रीय पर्व"],
+        ["2027-02-11","Vasant Panchami","हिंदू पर्व"],["2027-03-06","Maha Shivaratri","हिंदू पर्व"],
+        ["2027-03-10","Eid al-Fitr (tentative)","चाँद दिखने पर तारीख बदल सकती है"],
+        ["2027-03-21","Holika Dahan","हिंदू पर्व"],["2027-03-22","Holi","हिंदू पर्व"],
+        ["2027-04-07","Chaitra Navratri begins","हिंदू पर्व"],["2027-04-15","Ram Navami","हिंदू पर्व"],
+        ["2027-04-19","Mahavir Jayanti","जैन पर्व"],["2027-05-20","Buddha Purnima","बौद्ध पर्व"],
+        ["2027-08-15","Independence Day","राष्ट्रीय पर्व"],["2027-08-17","Raksha Bandhan","हिंदू पर्व"],
+        ["2027-08-25","Janmashtami","हिंदू पर्व"],["2027-09-04","Ganesh Chaturthi","हिंदू पर्व"],
+        ["2027-10-09","Dussehra","हिंदू पर्व"],["2027-10-29","Diwali","हिंदू पर्व"],
+        ["2027-11-04","Chhath Puja","उत्तर भारत"],["2027-11-14","Guru Nanak Jayanti","सिख पर्व"],
+        ["2027-12-25","Christmas Day","राष्ट्रीय/धार्मिक पर्व"]
+      ].map(([date,name,type]) => ({date,name,type}));
+
+      // Generate all twelve numerals at equal angles around the clock face.
+      const dial = $("clockNumerals");
+      for (let n=1;n<=12;n++) {
+        const angle = (n*30-90) * Math.PI/180;
+        const label = document.createElement("span");
+        label.className = "clock-numeral" + ([12,3,6,9].includes(n) ? " major" : "");
+        label.textContent = n;
+        label.style.left = `${50 + 39*Math.cos(angle)}%`;
+        label.style.top = `${50 + 39*Math.sin(angle)}%`;
+        dial.appendChild(label);
+      }
+
+      function updateIndiaClock() {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat("en-GB", {timeZone:TZ,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(now);
+        const t = Object.fromEntries(parts.map(p=>[p.type,p.value]));
+        const h = Number(t.hour), m = Number(t.minute), sec = Number(t.second);
+        const secondAngle = sec*6, minuteAngle = m*6+sec*.1, hourAngle = (h%12)*30+m*.5;
+        $("hourHand").style.transform = `rotate(${hourAngle}deg)`;
+        $("minuteHand").style.transform = `rotate(${minuteAngle}deg)`;
+        $("secondHand").style.transform = `rotate(${secondAngle}deg)`;
+        $("indiaDigital").textContent = fmt(now,{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
+        $("indiaAmPm").textContent = h>=12 ? "PM" : "AM";
+        $("indiaDateLine").textContent = fmt(now,{weekday:"long",day:"2-digit",month:"long",year:"numeric"}).toUpperCase();
+        $("clockSeconds").textContent = `SECONDS: ${String(sec).padStart(2,"0")}`;
+        $("liveClock").textContent = fmt(now,{hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true});
+        $("liveDate").textContent = fmt(now,{weekday:"short",day:"2-digit",month:"short",year:"numeric"}).toUpperCase();
+        $("updateStamp").textContent = fmt(now,{hour:"2-digit",minute:"2-digit",hour12:true});
+        $("calendarFullDate").textContent = fmt(now,{day:"2-digit",month:"short",year:"numeric"});
+      }
+
+      let view = fromKey(todayKey());
+      let selectedKey = todayKey();
+      const monthLabel = $("calendarMonth");
+      const grid = $("calendarGrid");
+      const selectedInfo = $("selectedDateInfo");
+      const monthTitle = date => fmt(date,{month:"long",year:"numeric"}).toUpperCase();
+      const festivalsOn = key => festivals.filter(f=>f.date===key);
+      function renderCalendar() {
+        const y=view.getFullYear(), m=view.getMonth();
+        monthLabel.textContent = monthTitle(view);
+        $("calendarToday").textContent = `TODAY: ${fmt(new Date(),{day:"2-digit",month:"short"})}`;
+        grid.innerHTML = "";
+        ["SUN","MON","TUE","WED","THU","FRI","SAT"].forEach(d=>{
+          const el=document.createElement("div"); el.className="calendar-day-name"; el.textContent=d; grid.appendChild(el);
+        });
+        const first = new Date(y,m,1).getDay();
+        const count = new Date(y,m+1,0).getDate();
+        const prevCount = new Date(y,m,0).getDate();
+        for(let i=0;i<42;i++) {
+          const dayNum = i-first+1;
+          const inMonth = dayNum>=1 && dayNum<=count;
+          const d = inMonth ? new Date(y,m,dayNum,12) : new Date(y,m,dayNum,12);
+          const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+          const cell=document.createElement("button");
+          cell.type="button"; cell.className="calendar-day";
+          cell.textContent=String(inMonth?dayNum:(dayNum<1?prevCount+dayNum:dayNum-count));
+          if(!inMonth) cell.classList.add("muted");
+          if(key===todayKey()) cell.classList.add("today");
+          if(key===selectedKey) cell.classList.add("selected");
+          if(festivalsOn(key).length) cell.classList.add("has-festival");
+          cell.setAttribute("aria-label",fmt(d,{day:"numeric",month:"long",year:"numeric"})+(festivalsOn(key).length?`, ${festivalsOn(key).map(f=>f.name).join(", ")}`:""));
+          cell.addEventListener("click",()=>{ selectedKey=key; if(!inMonth) view=new Date(d.getFullYear(),d.getMonth(),1); renderCalendar(); renderSelectedDate(); });
+          grid.appendChild(cell);
+        }
+        renderSelectedDate();
+      }
+      function renderSelectedDate() {
+        const d=fromKey(selectedKey), events=festivalsOn(selectedKey);
+        const dateText=fmt(d,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+        selectedInfo.textContent = events.length ? `${dateText} · ${events.map(f=>f.name).join(" / ")} — ${events.map(f=>f.type).join(" · ")}` : `${dateText} · इस तारीख के लिए कोई प्रमुख त्योहार सूचीबद्ध नहीं है।`;
+      }
+      $("calPrev").addEventListener("click",()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCalendar();});
+      $("calNext").addEventListener("click",()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCalendar();});
+
+      function renderFestivals() {
+        const today=todayKey();
+        const upcoming=festivals.filter(f=>f.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+        const next=upcoming[0];
+        if(next) {
+          const d=fromKey(next.date), days=Math.max(0,Math.ceil((d-new Date(`${today}T00:00:00`))/86400000));
+          $("nextFestivalName").textContent=next.name;
+          $("nextFestivalDate").textContent=fmt(d,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+          $("festivalCountdown").textContent=days===0?"आज का त्योहार ✨":`${days} DAYS TO GO`;
+        } else {
+          $("nextFestivalName").textContent="Festival calendar update soon";
+          $("nextFestivalDate").textContent="—"; $("festivalCountdown").textContent="—";
+        }
+        $("festivalList").innerHTML="";
+        upcoming.slice(0,9).forEach(f=>{
+          const card=document.createElement("article"); card.className="festival-list-card";
+          const name=document.createElement("strong"); name.textContent=f.name;
+          const date=document.createElement("span"); date.textContent=fmt(fromKey(f.date),{day:"2-digit",month:"short",year:"numeric",weekday:"short"});
+          const type=document.createElement("small"); type.textContent=f.type;
+          card.append(name,date,type); $("festivalList").appendChild(card);
+        });
+      }
+      updateIndiaClock(); renderCalendar(); renderFestivals();
+      setInterval(updateIndiaClock,1000);
+      setInterval(()=>{ if(todayKey()!==selectedKey){view=fromKey(todayKey());selectedKey=todayKey();renderCalendar();renderFestivals();} },60000);
     })();
   </script>
 
