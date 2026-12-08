@@ -331,6 +331,258 @@
       .welcome-screen { transition: none; }
     }
 
+
+    /* === PREMIUM AURORA THEME: visual-only refresh === */
+    :root {
+      --blue: #07111f;
+      --yellow: #f5d58a;
+      --orange: #c89b55;
+      --green: #56e0c0;
+      --purple: #b99aff;
+      --ink: #f2f4fb;
+      --white: #ffffff;
+      --black: #070b14;
+      color-scheme: dark;
+    }
+
+    html { background: #070b14; }
+    body {
+      background:
+        radial-gradient(ellipse at 12% 4%, rgba(88, 72, 166, .23), transparent 34%),
+        radial-gradient(ellipse at 88% 16%, rgba(37, 170, 165, .14), transparent 32%),
+        linear-gradient(160deg, #080c17 0%, #10182a 48%, #080d18 100%);
+      color: #f4f5fb;
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+
+    .site-header {
+      position: relative;
+      overflow: hidden;
+      padding: 22px 14px 20px;
+      color: #fff;
+      background:
+        radial-gradient(ellipse at 50% -70%, rgba(255,255,255,.22), transparent 65%),
+        linear-gradient(120deg, #151c35 0%, #30245a 48%, #123d48 100%);
+      border: 1px solid rgba(205, 190, 255, .32);
+      border-width: 0 0 1px;
+      box-shadow: 0 12px 38px rgba(0,0,0,.34), inset 0 -1px rgba(255,255,255,.12);
+    }
+    .site-header::after {
+      content: "";
+      position: absolute;
+      inset: auto 8% 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #bda8ff, #7ce8d1, transparent);
+      opacity: .9;
+    }
+    .site-header h1 {
+      color: #fff;
+      font-family: "Arial Black", "Trebuchet MS", sans-serif;
+      font-size: clamp(25px, 7vw, 43px);
+      font-weight: 900;
+      letter-spacing: 1.1px;
+      line-height: 1.12;
+      text-shadow: 0 3px 18px rgba(166, 143, 255, .38);
+    }
+    .site-header p {
+      color: #d8d6ef;
+      font: 700 10px/1.5 "Segoe UI", sans-serif;
+      letter-spacing: 2.1px;
+    }
+
+    main { width: min(100%, 1040px); margin: 18px auto 30px; padding: 0 10px; }
+    .section-title {
+      color: #e3d9ff;
+      font: 900 clamp(21px, 5vw, 29px)/1.2 "Trebuchet MS", sans-serif;
+      letter-spacing: .6px;
+      margin: 25px 0 13px;
+      text-shadow: 0 2px 18px rgba(177, 151, 255, .24);
+    }
+
+    .today-grid {
+      gap: 11px;
+      padding: 2px;
+      background: transparent;
+      border: 0;
+    }
+    .result-card {
+      position: relative;
+      min-height: 190px;
+      padding: 17px 9px 14px;
+      color: #f5f6ff;
+      background:
+        linear-gradient(145deg, rgba(35, 44, 72, .97), rgba(14, 22, 39, .98) 58%, rgba(18, 39, 48, .96));
+      border: 1px solid rgba(160, 174, 220, .3);
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.09);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .result-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 18% auto;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #bda8ff, #75e8d2, transparent);
+      opacity: .9;
+    }
+    .result-card::after { display: none; }
+    .result-card.featured {
+      min-height: 194px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(184, 157, 255, .2), transparent 60%),
+        linear-gradient(145deg, #302653, #17233b 55%, #123a40);
+      border: 1px solid rgba(211, 190, 255, .65);
+      border-radius: 20px;
+      box-shadow: 0 12px 34px rgba(42, 28, 86, .34), inset 0 1px rgba(255,255,255,.14);
+    }
+    .market-name {
+      color: #d9caff;
+      font: 900 clamp(20px, 5vw, 31px)/1.15 "Trebuchet MS", sans-serif;
+      letter-spacing: .65px;
+      text-shadow: 0 2px 12px rgba(190, 164, 255, .22);
+    }
+    .featured .market-name { color: #f1eaff; font-size: clamp(26px, 6vw, 38px); }
+    .market-time {
+      color: #b8c7df;
+      font: 600 clamp(14px, 3.7vw, 20px)/1.3 "Segoe UI", sans-serif;
+      margin-top: 9px;
+    }
+    .yesterday-today {
+      color: #dce4f4;
+      font: 700 clamp(15px, 3.8vw, 21px)/1.3 "Segoe UI", sans-serif;
+      margin: 12px 0;
+    }
+    .yesterday-today .dot { color: #6ee5c9; }
+    .numbers {
+      color: #7ce8d1;
+      font-family: "Arial Black", Impact, sans-serif;
+      font-size: clamp(29px, 6.3vw, 42px);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1.3px;
+      white-space: nowrap;
+      text-shadow: 0 2px 15px rgba(82, 230, 198, .2);
+    }
+    .featured .numbers { font-size: clamp(32px, 6.5vw, 46px); }
+    .open-number { color: #f4d18b; }
+    .close-number { color: #8cb7ff; }
+    .featured .close-number { color: #7ce8d1; }
+    .arrow {
+      color: #c6aaff;
+      animation: arrowBulb 1.6s ease-in-out infinite alternate;
+      text-shadow: 0 0 8px rgba(198,170,255,.55);
+    }
+    .featured .arrow { color: #a9f3e4; }
+    @keyframes arrowBulb {
+      from { opacity: .65; filter: brightness(.9); }
+      to { opacity: 1; filter: brightness(1.35); }
+    }
+    .result-date { color: #f5d58a; font: 700 12px "Segoe UI", sans-serif; margin-top: 8px; }
+
+    .chart-wrap {
+      overflow-x: auto;
+      background: rgba(13, 20, 35, .96);
+      border: 1px solid rgba(166, 177, 220, .35);
+      border-radius: 16px;
+      box-shadow: 0 14px 34px rgba(0,0,0,.3), inset 0 1px rgba(255,255,255,.06);
+      scrollbar-color: #7665a8 #121a2b;
+    }
+    table {
+      min-width: 620px;
+      color: #f1f3fb;
+      font-family: "Segoe UI", sans-serif;
+      font-weight: 700;
+    }
+    th {
+      background: linear-gradient(120deg, #493b70, #24565d);
+      color: #fff;
+      padding: 14px 6px;
+      font: 800 12px/1.25 "Trebuchet MS", sans-serif;
+      letter-spacing: .7px;
+      border: 1px solid rgba(213, 219, 245, .16);
+      text-shadow: none;
+    }
+    td {
+      height: 46px;
+      padding: 7px 5px;
+      font: 800 19px/1.2 "Arial Black", "Segoe UI", sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .35px;
+      color: #dffbf5;
+      background: rgba(24, 34, 54, .94);
+      border: 1px solid rgba(165, 180, 220, .13);
+    }
+    tbody tr:nth-child(even) td { background: rgba(31, 43, 67, .96); }
+    td:first-child {
+      color: #e0d3ff;
+      background: rgba(68, 54, 101, .9);
+      font: 800 14px "Trebuchet MS", sans-serif;
+      white-space: nowrap;
+    }
+    tbody tr:nth-child(even) td:first-child { background: rgba(76, 60, 112, .95); }
+    .blank { color: #69758d; font-weight: 500; }
+    .note { color: #9caac1; font: 12px/1.6 "Segoe UI", sans-serif; margin: 15px 5px 0; }
+    footer {
+      background: #0b1120;
+      color: #cfc1f7;
+      border-top: 1px solid rgba(183, 160, 255, .45);
+      padding: 18px 10px;
+      font: 600 12px "Segoe UI", sans-serif;
+      letter-spacing: .4px;
+    }
+
+    .welcome-screen {
+      background:
+        radial-gradient(ellipse at 50% 22%, rgba(133, 111, 214, .28), transparent 43%),
+        radial-gradient(ellipse at 85% 85%, rgba(56, 190, 169, .15), transparent 38%),
+        linear-gradient(145deg, rgba(5, 9, 19, .99), rgba(23, 20, 47, .99) 55%, rgba(5, 13, 23, .99));
+    }
+    .welcome-panel {
+      border: 1px solid rgba(207, 190, 255, .55);
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(35, 31, 65, .97), rgba(9, 17, 31, .98));
+      box-shadow: 0 0 0 5px rgba(185, 164, 255, .06), 0 24px 75px rgba(0,0,0,.68), inset 0 1px rgba(255,255,255,.13);
+    }
+    .welcome-kicker { color: #a9eddf; letter-spacing: 3.5px; }
+    .welcome-panel h2 {
+      color: #eee6ff;
+      font-family: "Arial Black", "Trebuchet MS", sans-serif;
+      text-shadow: 0 2px 24px rgba(180, 155, 255, .34);
+    }
+    .welcome-panel p { color: #c9d3e5; }
+    .start-website {
+      border: 1px solid rgba(255,255,255,.65);
+      color: #10172a;
+      background: linear-gradient(120deg, #e8dcff, #a9eadd 55%, #d6c4ff);
+      box-shadow: 0 8px 28px rgba(143, 126, 221, .28), inset 0 1px rgba(255,255,255,.9);
+      font: 900 13px "Trebuchet MS", sans-serif;
+      letter-spacing: 1.5px;
+    }
+    .falling-petal {
+      background: linear-gradient(145deg, #f2eaff 0%, #c7b5ff 48%, #8b79d0 100%);
+      box-shadow: 0 1px 8px rgba(190, 171, 255, .3);
+    }
+    .falling-petal.gold {
+      background: linear-gradient(145deg, #fff1c9, #e6c27c 55%, #b98c4b);
+    }
+
+    @media (hover: hover) {
+      .result-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(185, 164, 255, .75);
+        box-shadow: 0 16px 36px rgba(0,0,0,.38), 0 0 0 1px rgba(185,164,255,.12);
+      }
+    }
+    @media (max-width: 480px) {
+      main { padding: 0 7px; }
+      .today-grid { gap: 8px; }
+      .result-card { min-height: 174px; padding: 14px 5px 12px; }
+      .result-card.featured { min-height: 182px; }
+      .section-title { font-size: 22px; }
+      td { height: 42px; }
+    }
+
   </style>
 </head>
 <body>
