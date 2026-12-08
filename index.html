@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0,#26365c 0,transparent 36%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 .wrap{max-width:760px;margin:auto;padding:24px 16px 48px}.brand{display:flex;align-items:center;gap:12px;margin:8px 0 22px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#f6d88c,#a8752c);display:grid;place-items:center;color:#171717;font-weight:900}
 h1{font-size:clamp(26px,6vw,38px);margin:0}.sub{color:var(--muted);margin:4px 0 22px}.card{background:linear-gradient(160deg,#19233b,#11182a);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 16px 45px #0003}
-h2{font-size:19px;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin:12px 0}label{display:block;font-weight:650;margin-bottom:6px}.hint{font-size:13px;color:var(--muted)}
+h2{font-size:19px;margin:0 0 14px}.upi-large{font-size:clamp(23px,5.5vw,32px);font-weight:900;letter-spacing:.3px;color:#f6d88c;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin:12px 0}label{display:block;font-weight:650;margin-bottom:6px}.hint{font-size:13px;color:var(--muted)}
 input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;background:#0d1426;color:var(--text);font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 button,.btn{border:0;border-radius:12px;padding:13px 16px;font:700 15px system-ui;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .primary{background:linear-gradient(135deg,#f6d88c,#d9a84f);color:#171717;width:100%}.secondary{background:#263451;color:var(--text);width:100%}.paybox{background:#0d1426;border:1px dashed #64718f;border-radius:14px;padding:14px}
@@ -26,7 +26,17 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 
   <section class="card">
     <h2>1. ऑर्डर की जानकारी</h2>
-    <div class="field"><label for="customer">आपका नाम</label><input id="customer" placeholder="पूरा नाम"></div>
+    <div class="field"><label for="customer">नाम / मार्केट चुनें</label>
+        <select id="customer">
+          <option value="">नाम चुनें</option>
+          <option value="Faridabad">Faridabad — Last time 5:45 PM</option>
+          <option value="Sitapur">Sitapur — Last time 6:40 PM</option>
+          <option value="Ayodhya DK">Ayodhya DK — Last time 6:40 PM</option>
+          <option value="Ghaziabad">Ghaziabad — Last time 9:30 PM</option>
+          <option value="Gali">Gali — Last time 11:20 PM</option>
+          <option value="Disawar">Disawar — Last time 3:00 AM</option>
+        </select>
+      </div>
     <div class="grid">
       <div class="field"><label for="number">नंबर चुनें (1 से 100)</label>
         <select id="number"></select>
@@ -43,9 +53,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
     <h2>2. UPI भुगतान</h2>
     <div class="paybox">
       <div class="hint">भुगतान करने के लिए UPI ID</div>
-      <div class="row" style="margin:5px 0 12px"><strong id="upiText">YOUR-UPI-ID@BANK</strong><button class="secondary" style="width:auto;padding:9px 12px" id="copyBtn" type="button">Copy</button></div>
+      <div class="row" style="margin:5px 0 12px"><strong id="upiText" class="upi-large">@Kingmoney67fampay</strong><button class="secondary" style="width:auto;padding:9px 12px" id="copyBtn" type="button">Copy</button></div>
       <a class="btn primary" id="payBtn" href="#" style="width:100%">UPI ऐप से भुगतान करें</a>
-      <div class="notice">UPI ID कोड में placeholder है। अपनी सही UPI ID डालने के बाद ही भुगतान लिंक इस्तेमाल करें।</div>
+      <div class="notice">ऊपर दी गई UPI ID पर भुगतान करें।</div>
     </div>
   </section>
 
@@ -61,7 +71,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 </main>
 <script>
 /* SETUP: अपनी UPI ID यहाँ भरें। */
-const UPI_ID = "YOUR-UPI-ID@BANK";
+const UPI_ID = "@Kingmoney67fampay";
 const PAYEE_NAME = "Your Store";
 
 const numberSelect = document.getElementById('number');
@@ -97,7 +107,7 @@ document.getElementById('submitBtn').addEventListener('click',()=>{
   if(!name||!utr||price<=0){alert('कृपया नाम, रुपये और UTR भरें।');return;}
   const status=document.getElementById('status');
   status.style.display='block';
-  status.innerHTML='<strong>Order Confirmation</strong><br>Wait Result<br><br>आपका ऑर्डर रिक्वेस्ट दर्ज हो गया है।<br>चुना गया नंबर: '+numberSelect.value+'<br>राशि: ₹'+price.toLocaleString('en-IN')+'<br>UTR: '+utr+'<br><small>पेमेंट की पुष्टि अभी बाकी है।</small>';
+  status.innerHTML='<strong>Order Confirmation</strong><br>Wait Result<br><br>आपका ऑर्डर रिक्वेस्ट दर्ज हो गया है।<br>नाम: '+name+'<br>चुना गया नंबर: '+numberSelect.value+'<br>राशि: ₹'+price.toLocaleString('en-IN')+'<br>UTR: '+utr+'<br><small>पेमेंट की पुष्टि अभी बाकी है।</small>';
 });
 </script>
 </body></html>
