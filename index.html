@@ -456,6 +456,77 @@
     body.light-mode .search-box { background:#f6f9fd; }
     body.light-mode .search-box input { color:#172b45; }
 
+
+    /* LARGE INDIA CLOCK + MONTH CALENDAR */
+    .time-center { width:min(100% - 28px,1120px); margin:22px auto 28px; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(280px,.9fr); gap:14px; }
+    .time-panel,.calendar-panel { position:relative; overflow:hidden; border:1px solid rgba(116,159,213,.24); border-radius:22px; background:linear-gradient(145deg,rgba(20,36,59,.98),rgba(9,17,31,.98)); box-shadow:0 18px 45px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.05); }
+    .time-panel::before,.calendar-panel::before { content:""; position:absolute; inset:0 0 auto; height:2px; background:linear-gradient(90deg,transparent,#61f1d2,#8ea2ff,transparent); }
+    .time-panel { padding:19px 22px 15px; }
+    .time-panel-top,.clock-footer,.calendar-top,.calendar-month-row,.calendar-bottom { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .time-kicker { color:#8fa8c9; font:800 9px Inter,Arial,sans-serif; letter-spacing:2px; }
+    .time-live-dot,.clock-pulse { display:inline-block; width:7px; height:7px; margin-right:7px; border-radius:50%; background:#62f0ce; box-shadow:0 0 12px #62f0ce; vertical-align:1px; }
+    .tick-toggle { border:1px solid rgba(99,245,210,.3); border-radius:999px; background:rgba(99,245,210,.08); color:#8af4db; padding:8px 12px; font:800 9px Inter,Arial,sans-serif; letter-spacing:1px; cursor:pointer; }
+    .tick-toggle.active { background:rgba(99,245,210,.18); box-shadow:0 0 18px rgba(99,245,210,.12); }
+    .big-clock-wrap { display:flex; align-items:center; justify-content:center; gap:clamp(18px,4vw,42px); padding:22px 0 19px; }
+    .analog-clock { position:relative; flex:0 0 auto; width:clamp(145px,22vw,205px); aspect-ratio:1; border-radius:50%; border:1px solid rgba(127,177,221,.42); background:radial-gradient(circle at 50% 45%,#203958 0%,#12243d 62%,#0a1527 100%); box-shadow:0 0 0 7px rgba(98,160,210,.045),0 0 0 12px rgba(98,160,210,.025),inset 0 0 30px rgba(0,0,0,.5),0 0 35px rgba(73,211,193,.08); }
+    .analog-clock::before { content:""; position:absolute; inset:8px; border:1px solid rgba(143,183,222,.14); border-radius:50%; }
+    .analog-clock::after { content:"IST"; position:absolute; left:50%; top:27%; transform:translateX(-50%); color:#7c9abf; font:800 8px Inter,Arial,sans-serif; letter-spacing:2px; }
+    .clock-mark { position:absolute; z-index:1; color:#c7d9ed; font:800 12px ui-monospace,monospace; }
+    .m12 { top:10px; left:50%; transform:translateX(-50%); } .m3 { right:12px; top:50%; transform:translateY(-50%); }
+    .m6 { bottom:10px; left:50%; transform:translateX(-50%); } .m9 { left:12px; top:50%; transform:translateY(-50%); }
+    .clock-hand { position:absolute; z-index:2; left:50%; bottom:50%; transform-origin:50% 100%; border-radius:8px; }
+    .hour-hand { width:5px; height:25%; margin-left:-2.5px; background:#e7f2ff; }
+    .minute-hand { width:3px; height:34%; margin-left:-1.5px; background:#77e9d2; }
+    .second-hand { width:1.5px; height:39%; margin-left:-.75px; background:#ff9f9f; }
+    .clock-pin { position:absolute; z-index:3; left:50%; top:50%; width:10px; height:10px; margin:-5px; border-radius:50%; background:#eaf8ff; border:2px solid #63e8d1; box-shadow:0 0 10px rgba(99,245,210,.7); }
+    .digital-time { min-width:0; text-align:left; }
+    .digital-time-value { color:#f4f8ff; font:900 clamp(30px,5.6vw,57px)/1 ui-monospace,SFMono-Regular,Consolas,monospace; letter-spacing:-2px; font-variant-numeric:tabular-nums; text-shadow:0 0 28px rgba(99,245,210,.17); white-space:nowrap; }
+    .digital-time-meta { display:flex; align-items:center; gap:9px; margin-top:9px; color:#7df0d2; font:800 11px Inter,Arial,sans-serif; letter-spacing:1px; }
+    .time-zone-tag { border:1px solid rgba(130,161,205,.2); border-radius:999px; padding:4px 7px; color:#9eb2d0; font-size:8px; }
+    .digital-date-line { margin-top:15px; color:#9cb1cf; font:800 10px Inter,Arial,sans-serif; letter-spacing:1.5px; }
+    .clock-footer { border-top:1px solid rgba(137,166,207,.14); padding-top:12px; color:#849bb9; font:800 8px Inter,Arial,sans-serif; letter-spacing:1.2px; }
+    .tick-hint { margin-top:10px; color:#6f86a7; font:10px Inter,Arial,sans-serif; text-align:center; }
+    .calendar-panel { padding:19px 18px 15px; }
+    .calendar-top h3 { margin:5px 0 0; color:#f1f6ff; font:850 23px Inter,Arial,sans-serif; letter-spacing:-.7px; }
+    .calendar-nav { display:flex; gap:7px; }
+    .calendar-nav button { width:33px; height:33px; border:1px solid rgba(130,161,205,.25); border-radius:10px; background:rgba(255,255,255,.045); color:#a8c0de; font-size:23px; line-height:1; cursor:pointer; }
+    .calendar-month-row { margin:20px 0 13px; }
+    .calendar-month-row strong { color:#73ead0; font:900 12px Inter,Arial,sans-serif; letter-spacing:1.6px; }
+    .calendar-month-row span { color:#91a6c5; font:800 8px Inter,Arial,sans-serif; letter-spacing:1px; }
+    .calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; }
+    .calendar-day-name { padding:6px 0; color:#8198b8; text-align:center; font:800 9px Inter,Arial,sans-serif; }
+    .calendar-day { display:grid; place-items:center; min-height:34px; border:1px solid transparent; border-radius:10px; color:#d4e0f1; font:700 11px ui-monospace,monospace; }
+    .calendar-day.muted { color:#455873; }
+    .calendar-day.today { border-color:rgba(99,245,210,.65); background:linear-gradient(145deg,rgba(99,245,210,.2),rgba(99,245,210,.07)); color:#8ff5dc; font-weight:900; box-shadow:0 0 16px rgba(99,245,210,.08); }
+    .calendar-bottom { justify-content:flex-start; margin-top:14px; padding-top:12px; border-top:1px solid rgba(137,166,207,.14); color:#8197b5; font:800 8px Inter,Arial,sans-serif; letter-spacing:1px; }
+    .calendar-bottom strong { margin-left:auto; color:#c5d5e9; font:700 10px Inter,Arial,sans-serif; letter-spacing:0; }
+    .calendar-today-dot { width:7px; height:7px; border-radius:50%; background:#63f0d0; box-shadow:0 0 9px #63f0d0; }
+    body.light-mode .time-panel,body.light-mode .calendar-panel { background:linear-gradient(145deg,#fff,#edf4fb); border-color:#d1dfed; }
+    body.light-mode .digital-time-value,body.light-mode .calendar-top h3 { color:#182e4a; }
+    body.light-mode .analog-clock { background:radial-gradient(circle at 50% 45%,#f7fbff,#dce9f7); border-color:#b6cbe1; }
+    body.light-mode .clock-mark { color:#29415f; }
+    body.light-mode .analog-clock::after { color:#6d86a5; }
+    body.light-mode .hour-hand { background:#29415f; }
+    body.light-mode .calendar-day { color:#29415f; }
+    body.light-mode .calendar-day.muted { color:#a8b7c9; }
+    body.light-mode .calendar-day.today { color:#087b69; background:#dcf8f0; }
+    body.light-mode .calendar-bottom strong { color:#29415f; }
+    @media(max-width:760px) {
+      .time-center { width:calc(100% - 20px); grid-template-columns:1fr; margin:14px auto 22px; gap:10px; }
+      .time-panel { padding:16px 13px 13px; }
+      .big-clock-wrap { gap:16px; padding:19px 0 16px; }
+      .analog-clock { width:clamp(128px,38vw,170px); }
+      .digital-time-value { font-size:clamp(27px,7vw,42px); letter-spacing:-1.5px; }
+      .digital-date-line { font-size:8px; letter-spacing:.8px; }
+      .calendar-panel { padding:16px 14px 13px; }
+      .calendar-day { min-height:37px; }
+    }
+    @media(max-width:360px) {
+      .big-clock-wrap { flex-direction:column; gap:17px; }
+      .digital-time { text-align:center; }
+      .digital-time-meta { justify-content:center; }
+    }
+
   </style>
 </head>
 <body>
@@ -481,6 +552,49 @@
     <div class="live-clock" id="liveClock">--:--:--</div>
     <button class="theme-switch" id="themeSwitch" type="button" aria-label="Toggle light and dark theme">☼ <span>LIGHT MODE</span></button>
   </div>
+
+
+  <section class="time-center" aria-label="India clock and calendar">
+    <div class="time-panel">
+      <div class="time-panel-top">
+        <span class="time-kicker"><i class="time-live-dot"></i> INDIA STANDARD TIME</span>
+        <button id="tickToggle" class="tick-toggle" type="button" aria-pressed="false">♫ SOUND OFF</button>
+      </div>
+      <div class="big-clock-wrap">
+        <div class="analog-clock" id="analogClock" aria-label="Analog clock showing India time">
+          <span class="clock-mark m12">12</span><span class="clock-mark m3">3</span>
+          <span class="clock-mark m6">6</span><span class="clock-mark m9">9</span>
+          <span class="clock-hand hour-hand" id="hourHand"></span>
+          <span class="clock-hand minute-hand" id="minuteHand"></span>
+          <span class="clock-hand second-hand" id="secondHand"></span>
+          <span class="clock-pin"></span>
+        </div>
+        <div class="digital-time">
+          <div class="digital-time-value" id="indiaDigital">--:--:--</div>
+          <div class="digital-time-meta"><span id="indiaAmPm">--</span><span class="time-zone-tag">UTC +05:30</span></div>
+          <div class="digital-date-line" id="indiaDateLine">LOADING INDIA DATE</div>
+        </div>
+      </div>
+      <div class="clock-footer">
+        <span><b class="clock-pulse"></b> LIVE CLOCK</span>
+        <span>ASIA / KOLKATA</span>
+        <span id="clockSeconds">SECONDS: --</span>
+      </div>
+      <div class="tick-hint" id="tickHint">Tap SOUND ON to hear a soft tick-tick every second</div>
+    </div>
+    <div class="calendar-panel">
+      <div class="calendar-top">
+        <div><span class="time-kicker">DATE PLANNER</span><h3>Calendar</h3></div>
+        <div class="calendar-nav">
+          <button id="calPrev" type="button" aria-label="Previous month">‹</button>
+          <button id="calNext" type="button" aria-label="Next month">›</button>
+        </div>
+      </div>
+      <div class="calendar-month-row"><strong id="calendarMonth">MONTH YEAR</strong><span id="calendarToday">TODAY</span></div>
+      <div class="calendar-grid" id="calendarGrid" aria-label="Monthly calendar"></div>
+      <div class="calendar-bottom"><span class="calendar-today-dot"></span> TODAY IN INDIA <strong id="calendarFullDate">--</strong></div>
+    </div>
+  </section>
 
   <main>
     <section class="insight-grid" aria-label="Chart overview">
@@ -642,8 +756,68 @@
         layer.appendChild(petal);
       }
 
+      // A soft mechanical clock tick. Audio starts on the START WEBSITE tap,
+      // because mobile browsers block sound that tries to autoplay on page load.
+      let tickAudio = null;
+      let tickTimer = null;
+      let tickEnabled = false;
+      function makeTick() {
+        if (!tickAudio) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          tickAudio = new AudioCtx();
+        }
+        if (tickAudio.state === "suspended") tickAudio.resume();
+        const now = tickAudio.currentTime;
+        const osc = tickAudio.createOscillator();
+        const gain = tickAudio.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(1450, now);
+        osc.frequency.exponentialRampToValueAtTime(720, now + 0.018);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.11, now + 0.002);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+        osc.connect(gain);
+        gain.connect(tickAudio.destination);
+        osc.start(now);
+        osc.stop(now + 0.04);
+      }
+      function startTicking() {
+        if (tickEnabled) return;
+        tickEnabled = true;
+        makeTick();
+        tickTimer = window.setInterval(makeTick, 1000);
+        const toggle = document.getElementById("tickToggle");
+        if (toggle) {
+          toggle.textContent = "♫ SOUND ON";
+          toggle.classList.add("active");
+          toggle.setAttribute("aria-pressed", "true");
+        }
+        const hint = document.getElementById("tickHint");
+        if (hint) hint.textContent = "CLOCK SOUND ACTIVE · TICK TICK";
+      }
+      function stopTicking() {
+        tickEnabled = false;
+        if (tickTimer) window.clearInterval(tickTimer);
+        tickTimer = null;
+        const toggle = document.getElementById("tickToggle");
+        if (toggle) {
+          toggle.textContent = "♫ SOUND OFF";
+          toggle.classList.remove("active");
+          toggle.setAttribute("aria-pressed", "false");
+        }
+        const hint = document.getElementById("tickHint");
+        if (hint) hint.textContent = "Tap SOUND ON to hear the clock";
+      }
+      const soundButton = document.getElementById("tickToggle");
+      if (soundButton) soundButton.addEventListener("click", () => {
+        if (tickEnabled) stopTicking();
+        else startTicking();
+      });
+
       start.addEventListener("click", () => {
         welcome.classList.add("is-hidden");
+        startTicking();
 
         // Browsers require a user gesture before speech playback.
         if ("speechSynthesis" in window) {
