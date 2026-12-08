@@ -672,6 +672,39 @@
     body.light-mode footer { background:#f0e7f2; color:#75657f; }
     @media(max-width:650px) { .site-header { padding:30px 12px 26px; } .site-header p { letter-spacing:1.8px; } }
 
+  
+
+    /* Points-only game module; original site styles and result tables remain intact */
+    .points-area{margin:0 auto 28px;padding:20px;border:1px solid rgba(242,200,117,.24);border-radius:22px;background:linear-gradient(145deg,rgba(33,25,45,.96),rgba(12,15,28,.98));box-shadow:0 18px 45px rgba(0,0,0,.24)}
+    .points-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+    .points-head h2{margin:0;color:#fff0cf;font:900 clamp(21px,4vw,28px) Inter,Arial,sans-serif}
+    .points-tag{padding:7px 10px;border:1px solid rgba(242,200,117,.3);border-radius:99px;color:#f2d28f;font:800 9px Inter,Arial,sans-serif;letter-spacing:1px}
+    .points-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .points-card{min-width:0;padding:15px;border:1px solid rgba(150,169,205,.17);border-radius:15px;background:rgba(255,255,255,.035)}
+    .points-card h3{margin:0 0 12px;color:#f4e6ca;font:800 15px Inter,Arial,sans-serif}
+    .points-area label{display:block;margin:10px 0 6px;color:#aebbd0;font:700 10px Inter,Arial,sans-serif;letter-spacing:.5px}
+    .points-area input,.points-area select{width:100%;min-height:42px;padding:10px 11px;border:1px solid rgba(160,180,215,.22);border-radius:10px;outline:none;background:#0b1322;color:#f4f7ff;font:13px Inter,Arial,sans-serif}
+    .points-area input:focus,.points-area select:focus{border-color:#f2c875;box-shadow:0 0 0 3px rgba(242,200,117,.09)}
+    .points-btn{width:100%;min-height:42px;margin-top:12px;border:0;border-radius:10px;background:linear-gradient(110deg,#f6d995,#d6a85f 55%,#c19aff);color:#21152b;font:900 11px Inter,Arial,sans-serif;letter-spacing:.7px;cursor:pointer}
+    .points-btn.secondary{border:1px solid rgba(242,200,117,.3);background:rgba(242,200,117,.08);color:#f2d28f}
+    .points-balance{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border:1px solid rgba(242,200,117,.18);border-radius:12px;background:rgba(242,200,117,.055)}
+    .points-balance small{display:block;color:#aebbd0;font:700 9px Inter,Arial,sans-serif;letter-spacing:1px}
+    .points-balance strong{display:block;margin-top:4px;color:#f5d99b;font:900 25px ui-monospace,monospace}
+    .points-user{color:#aabbd4;font:11px Inter,Arial,sans-serif}
+    .digit-picker{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px}
+    .digit-picker button{height:40px;border:1px solid rgba(160,180,215,.2);border-radius:10px;background:#101b2d;color:#e9f2ff;font:900 15px ui-monospace,monospace;cursor:pointer}
+    .digit-picker button.selected{border-color:#f2c875;background:rgba(242,200,117,.18);color:#ffe5a9;box-shadow:0 0 15px rgba(242,200,117,.12)}
+    .points-message{min-height:20px;margin-top:10px;color:#f2d28f;font:11px/1.5 Inter,Arial,sans-serif}
+    .points-table-wrap{overflow:auto;margin-top:10px}
+    .points-table{width:100%;min-width:430px;border-collapse:collapse;font:11px Inter,Arial,sans-serif}
+    .points-table th,.points-table td{padding:9px 7px;border:1px solid rgba(150,169,205,.13);text-align:left;background:rgba(255,255,255,.025);color:#dce6f7}
+    .points-table th{color:#f2d28f;background:rgba(242,200,117,.07)}
+    .points-rules{margin:13px 0 0;color:#9aaac3;font:10px/1.6 Inter,Arial,sans-serif}
+    .admin-box{display:none;margin-top:13px;padding:14px;border:1px dashed rgba(242,200,117,.35);border-radius:13px;background:rgba(0,0,0,.13)}
+    .admin-box.open{display:block}
+    .admin-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    @media(max-width:620px){.points-grid{grid-template-columns:1fr}.points-area{padding:14px}.admin-row{grid-template-columns:1fr}.points-head h2{font-size:21px}}
+
   </style>
 </head>
 <body>
@@ -756,6 +789,53 @@
   </section>
 
   <main>
+
+    <section class="points-area" id="pointsGame" aria-label="Points game">
+      <div class="points-head"><h2>Points Play</h2><span class="points-tag">VIRTUAL POINTS ONLY</span></div>
+      <div class="points-grid">
+        <div class="points-card">
+          <h3>Player Login</h3>
+          <label for="playerName">अपना नाम / यूज़रनेम</label>
+          <input id="playerName" maxlength="24" autocomplete="nickname" placeholder="अपना नाम लिखें">
+          <button class="points-btn" id="playerLogin" type="button">LOGIN / CREATE PROFILE</button>
+          <div class="points-balance" style="margin-top:13px"><div><small>YOUR BALANCE</small><strong id="playerBalance">—</strong></div><div class="points-user" id="playerLabel">Not logged in</div></div>
+          <div class="points-message" id="loginMessage" role="status"></div>
+        </div>
+        <div class="points-card">
+          <h3>Number Challenge</h3>
+          <label for="gameMarket">Market</label>
+          <select id="gameMarket">
+            <option>Sitapur</option><option>Disawer</option><option>gali</option><option>Ghaziabad</option><option>Faridabad</option><option>Ayodhya DK</option><option>Taj</option>
+          </select>
+          <label>अपना नंबर चुनें</label>
+          <div class="digit-picker" id="digitPicker" aria-label="Choose a digit"></div>
+          <label for="pointStake">Points entry</label>
+          <input id="pointStake" type="number" min="1" max="10000" step="1" value="10" inputmode="numeric">
+          <button class="points-btn" id="submitPick" type="button">SUBMIT POINTS ENTRY</button>
+          <div class="points-message" id="pickMessage" role="status"></div>
+        </div>
+      </div>
+      <div class="points-card" style="margin-top:12px">
+        <div class="points-head" style="margin:0"><h3 style="margin:0">My Activity</h3><span class="points-tag">LOCAL PROFILE</span></div>
+        <div class="points-table-wrap"><table class="points-table"><thead><tr><th>Date</th><th>Market</th><th>Pick</th><th>Entry</th><th>Result</th><th>Status</th></tr></thead><tbody id="playerHistory"><tr><td colspan="6">Login to view activity.</td></tr></tbody></table></div>
+      </div>
+      <div class="points-head" style="margin:14px 0 0"><span class="points-rules">Points are virtual, have no cash value and cannot be purchased, transferred or redeemed. Each browser stores its own profiles and entries.</span><button class="points-btn secondary" id="adminToggle" type="button" style="width:auto;padding:0 14px;margin:0">ADMIN</button></div>
+      <div class="admin-box" id="adminBox">
+        <h3 style="margin:0 0 8px;color:#f2d28f;font:800 14px Inter,Arial,sans-serif">Result Control</h3>
+        <label for="adminPin">Admin PIN (edit in HTML source)</label><input id="adminPin" type="password" inputmode="numeric" placeholder="Admin PIN">
+        <button class="points-btn secondary" id="adminUnlock" type="button">UNLOCK ADMIN</button>
+        <div id="adminControls" hidden>
+          <div class="admin-row">
+            <div><label for="adminMarket">Market</label><select id="adminMarket"><option>Sitapur</option><option>Disawer</option><option>gali</option><option>Ghaziabad</option><option>Faridabad</option><option>Ayodhya DK</option><option>Taj</option></select></div>
+            <div><label for="adminResult">Result digit (0–9)</label><input id="adminResult" type="number" min="0" max="9" step="1" placeholder="0 to 9"></div>
+          </div>
+          <button class="points-btn" id="publishResult" type="button">PUBLISH & RESOLVE VIRTUAL POINTS</button>
+          <p class="points-rules">Admin PIN is a front-end setting, not secure. This file does not provide real accounts, server sync, payments or cash payouts.</p>
+        </div>
+        <div class="points-message" id="adminMessage" role="status"></div>
+      </div>
+    </section>
+
     <section class="insight-grid" aria-label="Chart overview">
       <article class="insight-card"><span class="insight-label">TOTAL MARKETS</span><strong id="marketCount">07</strong><small>Tracked today</small></article>
       <article class="insight-card"><span class="insight-label">CHART RECORDS</span><strong id="recordCount">30</strong><small>Dates listed</small></article>
@@ -1185,6 +1265,46 @@
       setInterval(updateIndiaClock,1000);
       setInterval(()=>{ if(todayKey()!==selectedKey){view=fromKey(todayKey());selectedKey=todayKey();renderCalendar();renderFestivals();} },60000);
     })();
+  </script>
+
+
+  <script>
+  (() => {
+    "use strict";
+    // EDIT THIS PIN BEFORE UPLOADING. HTML-only admin controls are not secure.
+    const ADMIN_PIN = "7860";
+    const STARTING_POINTS = 1000;
+    const STORE_KEY = "satta786_virtual_points_v1";
+    const MARKETS = ["Sitapur","Disawer","gali","Ghaziabad","Faridabad","Ayodhya DK","Taj"];
+    const $ = id => document.getElementById(id);
+    let state = loadState();
+    let activeUser = "";
+    let selectedDigit = null;
+    function loadState(){try{return JSON.parse(localStorage.getItem(STORE_KEY))||{users:{},results:{},resolved:{}}}catch(e){return {users:{},results:{},resolved:{}}}}
+    function save(){localStorage.setItem(STORE_KEY,JSON.stringify(state))}
+    function today(){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
+    function getUser(){return activeUser?state.users[activeUser]:null}
+    function safeText(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+    function render(){
+      const u=getUser();
+      $("playerBalance").textContent=u?Number(u.balance).toLocaleString("en-IN"):"—";
+      $("playerLabel").textContent=u?activeUser:"Not logged in";
+      const body=$("playerHistory"); body.innerHTML="";
+      if(!u){body.innerHTML='<tr><td colspan="6">Login to view activity.</td></tr>';return;}
+      const list=[...(u.entries||[])].reverse();
+      if(!list.length){body.innerHTML='<tr><td colspan="6">No activity yet.</td></tr>';return;}
+      list.slice(0,40).forEach(e=>{const tr=document.createElement("tr");[e.date,e.market,e.pick,e.stake,e.result??"Pending",e.status].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td)});body.appendChild(tr)});
+    }
+    function message(id,msg){$(id).textContent=msg}
+    function login(){const name=$("playerName").value.trim().replace(/\s+/g," ");if(name.length<2){message("loginMessage","कम से कम 2 अक्षर का नाम लिखें।");return;}const key=name.toLowerCase();if(!state.users[key])state.users[key]={name,balance:STARTING_POINTS,entries:[]};activeUser=key;save();message("loginMessage",`Welcome, ${name}!`);render()}
+    for(let n=0;n<=9;n++){const b=document.createElement("button");b.type="button";b.textContent=n;b.addEventListener("click",()=>{selectedDigit=n;document.querySelectorAll("#digitPicker button").forEach(x=>x.classList.toggle("selected",x===b));});$("digitPicker").appendChild(b)}
+    function submitPick(){const u=getUser();if(!u){message("pickMessage","पहले अपना नाम डालकर login करें।");return;}if(selectedDigit===null){message("pickMessage","पहले 0 से 9 तक नंबर चुनें।");return;}const market=$("gameMarket").value;const stake=Number($("pointStake").value);if(!Number.isInteger(stake)||stake<1||stake>10000){message("pickMessage","1 से 10,000 तक सही points डालें।");return;}if(stake>u.balance){message("pickMessage","आपके पास इतने points नहीं हैं।");return;}const day=today();if(u.entries.some(e=>e.date===day&&e.market===market&&e.status==="Pending")){message("pickMessage","इस market में आज की entry पहले से है।");return;}u.balance-=stake;u.entries.push({date:day,market,pick:String(selectedDigit),stake,result:null,status:"Pending"});save();render();message("pickMessage",`${market}: ${selectedDigit} के लिए ${stake} points की entry दर्ज हुई।`)}
+    function unlockAdmin(){if($("adminPin").value!==ADMIN_PIN){message("adminMessage","गलत PIN।");return;}$("adminControls").hidden=false;message("adminMessage","Admin controls unlocked on this device.")}
+    function publishResult(){const market=$("adminMarket").value;const raw=$("adminResult").value;if(raw===""||!/^([0-9])$/.test(raw)){message("adminMessage","Result digit 0 से 9 के बीच डालें।");return;}const day=today();const key=day+"|"+market;if(state.resolved[key]){message("adminMessage","इस market का आज का result पहले resolve हो चुका है।");return;}state.results[key]=raw;let winners=0,losers=0;Object.values(state.users).forEach(u=>(u.entries||[]).forEach(e=>{if(e.date===day&&e.market===market&&e.status==="Pending"){e.result=raw;if(e.pick===raw){e.status="Won";u.balance+=Number(e.stake)*9;winners++;}else{e.status="Not matched";losers++;}}}));state.resolved[key]=true;save();render();message("adminMessage",`${market} result ${raw} published. ${winners} matched, ${losers} not matched.`)}
+    $("playerLogin").addEventListener("click",login);$("playerName").addEventListener("keydown",e=>{if(e.key==="Enter")login()});$("submitPick").addEventListener("click",submitPick);
+    $("adminToggle").addEventListener("click",()=>$("adminBox").classList.toggle("open"));$("adminUnlock").addEventListener("click",unlockAdmin);$("publishResult").addEventListener("click",publishResult);
+    render();
+  })();
   </script>
 
 </body>
