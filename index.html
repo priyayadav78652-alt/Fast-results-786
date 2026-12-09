@@ -527,9 +527,53 @@
       .digital-time-meta { justify-content:center; }
     }
 
+
+    /* Anuskha Rawat announcement added at the top */
+    .anuskha-announcement { width:min(100% - 24px, 900px); margin:16px auto 22px; padding:1px; border-radius:20px; background:linear-gradient(120deg,#63f5d2,#8c9cff,#63f5d2); box-shadow:0 14px 38px rgba(0,0,0,.28); }
+    .anuskha-announcement-inner { padding:20px 18px; border-radius:19px; text-align:center; color:#edf4ff; background:linear-gradient(145deg,#111d31,#080f1d); font-family:Inter,Arial,sans-serif; }
+    .anuskha-trust { margin:0 0 8px; color:#8df7dc; font-weight:900; font-size:15px; }
+    .anuskha-announcement h2 { margin:4px 0 10px; color:#fff; font-size:clamp(24px,5vw,34px); }
+    .anuskha-ban { margin:0 auto 12px; max-width:720px; color:#ffd6a1; font-weight:800; line-height:1.6; }
+    .anuskha-subtitle { margin:10px 0; color:#8df7dc; font-weight:900; font-size:17px; }
+    .anuskha-times { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; max-width:650px; margin:12px auto; }
+    .anuskha-times p,.anuskha-rates p { margin:0; padding:9px 8px; border:1px solid rgba(141,247,220,.18); border-radius:10px; background:rgba(255,255,255,.045); color:#e7efff; font-size:14px; font-weight:700; }
+    .anuskha-times strong,.anuskha-rates strong { color:#8df7dc; }
+    .anuskha-rates { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; max-width:650px; margin:12px auto; }
+    .anuskha-link-label { margin:14px 0 8px; font-weight:800; }
+    .anuskha-join { display:inline-block; padding:11px 20px; border-radius:999px; color:#071b1a; background:linear-gradient(110deg,#8df7dc,#61cfe5); font-weight:900; text-decoration:none; overflow-wrap:anywhere; }
+    .anuskha-footer-line { margin:14px 0 7px; color:#8df7dc; font-weight:900; }
+    .anuskha-small { margin:0; color:#aabbd4; font-size:12px; line-height:1.7; }
+    @media(max-width:480px) { .anuskha-announcement { width:calc(100% - 16px); margin:9px auto 15px; } .anuskha-announcement-inner { padding:16px 10px; } .anuskha-times p,.anuskha-rates p { font-size:12px; padding:8px 5px; } }
+
   </style>
 </head>
 <body>
+  <!-- Added announcement block; the existing website content below is unchanged. -->
+  <section class="anuskha-announcement" aria-label="Anuskha Rawat announcement">
+    <div class="anuskha-announcement-inner">
+      <p class="anuskha-trust">✅ आपका भरोसा हमारी पहचान है ✅</p>
+      <h2>꧁ anuskha rawat ꧂</h2>
+      <p class="anuskha-ban">अनुष्का का पर्सनल नंबर बंद हो गया है। यह उनका दूसरा नंबर है — इसे जॉइन करके सभी अपना गेम डालें।</p>
+      <p class="anuskha-subtitle">📩 घर बैठे ऑनलाइन गेम प्ले करें 📩</p>
+      <div class="anuskha-times">
+        <p>⏱ सीतापुर: <strong>06:40 PM</strong></p>
+        <p>⏱ अयोध्या DK: <strong>06:40 PM</strong></p>
+        <p>⏱ फरीदाबाद: <strong>06:00 PM</strong></p>
+        <p>⏱ गाजियाबाद: <strong>09:20 PM</strong></p>
+        <p>⏱ गली: <strong>11:20 PM</strong></p>
+        <p>⏱ दिसावर: <strong>03:00 AM</strong></p>
+      </div>
+      <div class="anuskha-rates">
+        <p>✅ जोड़ी रेट 10: <strong>910</strong> ✔️</p>
+        <p>✅ हरूप रेट 100: <strong>9100</strong> ✔️</p>
+      </div>
+      <p class="anuskha-link-label">नीचे दिए गए लिंक को दबाएं ✅</p>
+      <a class="anuskha-join" href="https://t.me/onlinegameplay01" target="_blank" rel="noopener noreferrer">t.me/onlinegameplay01</a>
+      <p class="anuskha-footer-line">➡️ बिंदास होकर अपना गेम प्ले कीजिए ✅</p>
+      <p class="anuskha-small">फोल्डर में एक जोड़ी की ही पासिंग मिलेगी।<br>ऑन लोकेशन पर गेम ओके होगा ✅</p>
+    </div>
+  </section>
+
 
   <div class="petal-layer" id="petalLayer" aria-hidden="true"></div>
   <section class="welcome-screen" id="welcomeScreen" aria-label="Welcome">
@@ -657,12 +701,12 @@
       Leave a value as "" when no result is available.
     */
     const todayData = [
-      { name: "Sitapur", time: "07:00 PM", open: "20", close: "--", featured: true },
+      { name: "Sitapur", time: "07:00 PM", open: "25", close: "--", featured: true },
       { name: "Disawer", time: "05:10 AM", open: "64", close: "--" },
-      { name: "gali", time: "12:00 AM", open: "19", close: "--" },
-      { name: "Ghaziabad", time: "11:00 PM", open: "44", close: "--" },
-      { name: "Faridabad", time: "06:20 PM", open: "66", close: "--" },
-      { name: "Ayodhya DK", time: "07:20 PM", open: "72", close: "--" },
+      { name: "gali", time: "12:00 AM", open: "20", close: "--" },
+      { name: "Ghaziabad", time: "11:00 PM", open: "98", close: "--" },
+      { name: "Faridabad", time: "06:20 PM", open: "98", close: "--" },
+      { name: "Ayodhya DK", time: "07:20 PM", open: "27", close: "--" },
       { name: "Taj", time: "03:15 PM", open: "21", close: "67" }
     ];
 
@@ -675,7 +719,7 @@
       ["05-12", "25", "24", "77", "26", "57", "27"],
       ["06-12", "52", "20", "93", "22", "68", "72"],
       ["07-12", "25", "64", "98", "98", "20", "27"],
-      ["08-12", "20", "64", "66", "44", "19", "72"],
+      ["08-12", "", "", "", "", "", ""],
       ["09-12", "", "", "", "", "", ""],
       ["10-12", "", "", "", "", "", ""],
       ["11-12", "", "", "", "", "", ""],
