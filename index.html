@@ -558,10 +558,6 @@
       <div class="anuskha-times">
         <p>⏱ सीतापुर: <strong>06:40 PM</strong></p>
         <p>⏱ अयोध्या DK: <strong>06:40 PM</strong></p>
-        <p>⏱ फरीदाबाद: <strong>06:00 PM</strong></p>
-        <p>⏱ गाजियाबाद: <strong>09:20 PM</strong></p>
-        <p>⏱ गली: <strong>11:20 PM</strong></p>
-        <p>⏱ दिसावर: <strong>03:00 AM</strong></p>
       </div>
       <div class="anuskha-rates">
         <p>✅ जोड़ी रेट 10: <strong>910</strong> ✔️</p>
@@ -642,7 +638,7 @@
 
   <main>
     <section class="insight-grid" aria-label="Chart overview">
-      <article class="insight-card"><span class="insight-label">TOTAL MARKETS</span><strong id="marketCount">07</strong><small>Tracked today</small></article>
+      <article class="insight-card"><span class="insight-label">TOTAL MARKETS</span><strong id="marketCount">02</strong><small>Tracked today</small></article>
       <article class="insight-card"><span class="insight-label">CHART RECORDS</span><strong id="recordCount">30</strong><small>Dates listed</small></article>
       <article class="insight-card"><span class="insight-label">LAST UPDATED</span><strong class="update-value" id="updateStamp">TODAY</strong><small>Local device time</small></article>
     </section>
@@ -662,11 +658,7 @@
       <select id="marketFilter" aria-label="Filter chart market">
         <option value="all">All markets</option>
         <option value="1">Sitapur</option>
-        <option value="2">Disawer</option>
-        <option value="3">Faridabad</option>
-        <option value="4">Ghaziabad</option>
-        <option value="5">Gali</option>
-        <option value="6">Ayodhya DK</option>
+        <option value="2">Ayodhya DK</option>
       </select>
       <button class="clear-filter" id="clearFilters" type="button">RESET FILTERS ↺</button>
     </div>
@@ -676,10 +668,6 @@
           <tr>
             <th>Date</th>
             <th>Sitapur</th>
-            <th>Disawer</th>
-            <th>Faridabad</th>
-            <th>Ghaziabad</th>
-            <th>Gali</th>
             <th>Ayodhya DK</th>
           </tr>
         </thead>
@@ -702,46 +690,41 @@
     */
     const todayData = [
       { name: "Sitapur", time: "07:00 PM", open: "23", close: "29", featured: true },
-      { name: "Disawer", time: "05:10 AM", open: "59", close: "--" },
-      { name: "gali", time: "12:00 AM", open: "98", close: "--" },
-      { name: "Ghaziabad", time: "11:00 PM", open: "19", close: "--" },
-      { name: "Faridabad", time: "06:20 PM", open: "26", close: "15" },
       { name: "Ayodhya DK", time: "07:20 PM", open: "63", close: "33" },
-      { name: "Taj", time: "03:15 PM", open: "41", close: "48" }
     ];
 
-    // Date, Sitapur, Disawer, Faridabad, Ghaziabad, Gali, Ayodhya DK
+    // Date, Sitapur, Ayodhya DK
     const chartData = [
-      ["01-12", "22", "72", 18, "66", "06", "55"],
-      ["02-12", "05", "33", "59", "79", "98", "93"],
-      ["03-12", "66", "23", "12", "16", "49", "99"],
-      ["04-12", "50", "52", "46", "16", "93", "64"],
-      ["05-12", "25", "24", "77", "26", "57", "27"],
-      ["06-12", "52", "20", "93", "22", "68", "72"],
-      ["07-12", "25", "64", "98", "98", "20", "27"],
-      ["08-12", "20", "64", "66", "44", "19", "72"],
-      ["09-12", "72", "32", "48", "23", "98", "42"],
-      ["10-12", "23", "59", "26", "18", "19", "63"],
-      ["11-12", "29", "", "15", "", "", "33"],
-      ["12-12", "", "", "", "", "", ""],
-      ["13-12", "", "", "", "", "", ""],
-      ["14-12", "", "", "", "", "", ""],
-      ["15-12", "", "", "", "", "", ""],
-      ["16-12", "", "", "", "", "", ""],
-      ["17-12", "", "", "", "", "", ""],
-      ["18-12", "", "", "", "", "", ""],
-      ["19-12", "", "", "", "", "", ""],
-      ["20-12", "", "", "", "", "", ""],
-      ["21-12", "", "", "", "", "", ""],
-      ["22-12", "", "", "", "", "", ""],
-      ["23-12", "", "", "", "", "", "", ""],
-      ["24-12", "", "", "", "", "", ""],
-      ["25-12", "", "", "", "", "", ""],
-      ["26-12", "", "", "", "", "", ""],
-      ["27-12", "", "", "", "", "", ""],
-      ["28-12", "", "", "", "", "", ""],
-      ["29-12", "", "", "", "", "", ""],
-      ["30-12", "", "", "", "", "", ""]
+      ["01-12", "22", "55"],
+      ["02-12", "05", "93"],
+      ["03-12", "66", "99"],
+      ["04-12", "50", "64"],
+      ["05-12", "25", "27"],
+      ["06-12", "52", "72"],
+      ["07-12", "25", "27"],
+      ["08-12", "20", "72"],
+      ["09-12", "72", "42"],
+      ["10-12", "23", "63"],
+      ["11-12", "29", "33"],
+      ["12-12", "", ""],
+      ["13-12", "", ""],
+      ["14-12", "", ""],
+      ["15-12", "", ""],
+      ["16-12", "", ""],
+      ["17-12", "", ""],
+      ["18-12", "", ""],
+      ["19-12", "", ""],
+      ["20-12", "", ""],
+      ["21-12", "", ""],
+      ["22-12", "", ""],
+      ["23-12", "", ""],
+      ["24-12", "", ""],
+      ["25-12", "", ""],
+      ["26-12", "", ""],
+      ["27-12", "", ""],
+      ["28-12", "", ""],
+      ["29-12", "", ""],
+      ["30-12", "", ""]
     ];
 
     const todayContainer = document.getElementById("todayResults");
